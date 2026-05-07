@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>令和8年 岩手県地価公示レポート</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+@page{size:A4 portrait;margin:0;}
+
+:root{
+  --paper:#FFF8EC; --paper-2:#FBF4DD; --line:#E9E0CA;
+  --text:#1F2937; --muted:#6B7280; --softgray:#F4ECD7;
+
+  /* USE-TYPE consistent identity (heatmapの赤↔青と被らないよう紫/ティール/緑で構成) */
+  --r:#8E24AA; --r-d:#6A1B9A; --r-l:#BA68C8; --r-bg:#F3E5F5; --r-bg2:#E1BEE7;
+  --c:#00897B; --c-d:#00695C; --c-l:#4DB6AC; --c-bg:#E0F2F1; --c-bg2:#B2DFDB;
+  --i:#2E7D32; --i-d:#1B5E20; --i-l:#66BB6A; --i-bg:#E8F5E9; --i-bg2:#C8E6C9;
+  --a:#1F2937; --a-acc:#FBC02D;
+
+  /* Diverging heatmap (variation rate) */
+  --hu4:#B71C1C; --hu3:#E53935; --hu2:#FF7043; --hu1:#FFCDD2;
+  --hn:#ECE6D6;
+  --hd1:#B3CBE5; --hd2:#5C7CB7; --hd3:#283593; --hd4:#1A237E;
+  --hna:#EAE6D8;
+
+  /* RISE / FALL identity (heatmap-aligned) — for direction-themed UI in P3/P4 */
+  --up:#E53935; --up-d:#B71C1C; --up-l:#FF8A80; --up-bg:#FFEBEE; --up-bg2:#FFCDD2;
+  --dn:#283593; --dn-d:#1A237E; --dn-l:#7986CB; --dn-bg:#E8EAF6; --dn-bg2:#C5CAE9;
+}
+
+html,body{
+  font-family:"Yu Gothic UI","Yu Gothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo",system-ui,sans-serif;
+  color:var(--text); background:#E8E2D2;
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  font-feature-settings:"palt";
+}
+.page{
+  width:210mm; height:297mm; padding:0;
+  background:var(--paper);
+  position:relative; overflow:hidden;
+  page-break-after:always;
+  margin:10px auto;
+  box-shadow:0 6px 32px rgba(0,0,0,.12);
+}
+.page:last-child{page-break-after:auto;}
+@media print{
+  body{background:#fff;margin:0;}
+  .page{margin:0;box-shadow:none;}
+}
+
+/* ========== Standard page header / footer / body ========== */
+.ph{
+  position:absolute; top:0; left:0; right:0; height:14mm;
+  padding:0 12mm; display:flex; align-items:center; gap:5mm;
+  background:#fff; border-bottom:1px solid var(--line); z-index:5;
+}
+.ph .num{
+  width:14mm; height:14mm; display:flex; align-items:center; justify-content:center;
+  background:var(--a); color:#fff; font-weight:900; font-size:18px;
+  letter-spacing:.04em;
+}
+.ph .num.r{background:var(--r);}
+.ph .num.c{background:var(--c);}
+.ph .num.i{background:var(--i);}
+.ph .num.h{background:var(--hu4);}
+.ph h2{font-size:15px; font-weight:900; letter-spacing:.04em;}
+.ph h2 small{display:block; font-size:9.5px; font-weight:600; color:var(--muted); margin-top:0.5mm; letter-spacing:.05em;}
+.ph .spacer{flex:1;}
+.ph .pgno{font-size:10px; color:var(--muted); letter-spacing:.2em; font-weight:700;}
+.ph .pgno b{color:var(--a); font-size:14px; margin-right:1mm;}
+
+.pf{
+  position:absolute; bottom:0; left:0; right:0; height:11mm;
+  padding:0 12mm; display:flex; align-items:center; justify-content:space-between;
+  background:#fff; border-top:1px solid var(--line);
+  font-size:9.5px; color:var(--muted); z-index:5;
+}
+.pf .br{font-weight:800; color:var(--a); letter-spacing:.18em; display:flex; align-items:baseline; gap:8px;}
+.pf .br::after{
+  content:"CURATED BY GREO";
+  font-family:"Consolas","SF Mono","Roboto Mono","Cascadia Code",ui-monospace,monospace;
+  font-size:8px; letter-spacing:.22em; opacity:.55; font-weight:600;
+  border-left:1px solid currentColor; padding-left:8px;
+  align-self:center;
+}
+
+.body{
+  position:absolute; top:14mm; left:0; right:0; bottom:11mm;
+  padding:7mm 12mm; overflow:hidden;
+}
+
+/* ========== COVER (page 1) ========== */
+.cover{padding:0;}
+.cover .strap{
+  position:absolute; top:0; left:0; right:0; height:88mm;
+  background:linear-gradient(135deg,#1F2937 0%,#2C3E50 50%,#1F2937 100%);
+  overflow:hidden;
+}
+.cover .strap::after{
+  content:""; position:absolute; left:0; right:0; bottom:-1px; height:18px;
+  background:var(--paper);
+  clip-path:polygon(0 60%,4% 90%,8% 50%,13% 95%,18% 55%,23% 90%,28% 60%,33% 96%,38% 50%,43% 92%,48% 55%,53% 95%,58% 60%,63% 90%,68% 50%,73% 95%,78% 55%,83% 92%,88% 50%,93% 95%,97% 55%,100% 90%,100% 100%,0 100%);
+}
+.cover .blob{position:absolute; border-radius:50%;}
+.cover .blob.b1{width:130mm;height:130mm;top:-50mm;right:-50mm;background:radial-gradient(circle,var(--a-acc) 0%,transparent 70%);opacity:.18;}
+.cover .blob.b2{width:30mm;height:30mm;top:30mm;right:50mm;background:var(--r);opacity:.5;}
+.cover .blob.b3{width:14mm;height:14mm;top:60mm;right:90mm;background:var(--i-l);opacity:.55;}
+.cover .blob.b4{width:6mm;height:6mm;top:18mm;right:32mm;background:#fff;opacity:.7;}
+
+.cover .stamp{
+  position:absolute; top:14mm; left:14mm; color:#fff;
+  display:flex; flex-direction:column; gap:2mm;
+}
+.cover .stamp .tag{
+  font-size:10px; letter-spacing:.32em; font-weight:700; opacity:.85;
+}
+.cover .stamp .tag::before{
+  content:""; display:inline-block; width:18px; height:2px; background:var(--a-acc);
+  margin-right:6px; vertical-align:middle;
+}
+.cover .stamp .y{
+  display:inline-block; background:var(--a-acc); color:var(--a);
+  padding:1mm 4mm; font-weight:900; font-size:18px;
+  letter-spacing:.05em; align-self:flex-start;
+}
+.cover .stamp h1{
+  font-size:34px; font-weight:900; letter-spacing:.04em; line-height:1.1;
+  margin-top:1mm;
+}
+.cover .stamp .sub{font-size:11px; opacity:.85; letter-spacing:.05em; margin-top:1mm;}
+.cover .stamp .credit{
+  margin-top:5mm; padding-top:2.5mm;
+  border-top:1px solid rgba(255,255,255,.2);
+  font-family:"Consolas","SF Mono","Roboto Mono","Cascadia Code",ui-monospace,monospace;
+}
+.cover .stamp .credit .lab{
+  display:block; font-size:8.5px; letter-spacing:.36em; opacity:.55; font-weight:600;
+}
+.cover .stamp .credit .who{
+  display:block; font-size:13px; letter-spacing:.22em; font-weight:700;
+  color:var(--a-acc); margin-top:1.2mm;
+}
+.cover .stamp .credit .who::before{content:"› "; opacity:.55; font-weight:400;}
+
+.cover .hero{
+  position:absolute; top:96mm; left:0; right:0;
+  text-align:center;
+}
+.cover .hero .eyebrow{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:.32em;
+  color:var(--a); background:var(--a-acc); padding:1.5mm 5mm; border-radius:999px;
+}
+.cover .hero .big{
+  font-size:88px; font-weight:900; letter-spacing:-.04em; line-height:1;
+  margin:5mm 0 3mm; color:var(--a);
+}
+.cover .hero .big .sym{color:var(--r);}
+.cover .hero .big .pct{font-size:48px; vertical-align:6px; color:var(--a);}
+.cover .hero .lead{
+  font-size:13px; color:var(--text); line-height:1.85; max-width:160mm; margin:0 auto;
+}
+.cover .hero .lead b{color:var(--r); font-weight:800;}
+
+.cover .cards{
+  position:absolute; top:185mm; left:12mm; right:12mm;
+  display:grid; grid-template-columns:repeat(3,1fr); gap:5mm;
+}
+.cover .uc{
+  border-radius:14px; padding:6mm 5mm 5mm; color:#fff; position:relative; overflow:hidden;
+  box-shadow:0 4px 14px rgba(0,0,0,.08);
+}
+.cover .uc.r{background:linear-gradient(140deg,var(--r-l),var(--r-d));}
+.cover .uc.c{background:linear-gradient(140deg,var(--c-l),var(--c-d));}
+.cover .uc.i{background:linear-gradient(140deg,var(--i-l),var(--i-d));}
+.cover .uc::after{content:""; position:absolute; top:-30px; right:-30px; width:90px; height:90px; border-radius:50%; background:rgba(255,255,255,.13);}
+.cover .uc .label{font-size:10px; font-weight:700; letter-spacing:.25em; opacity:.92;}
+.cover .uc .nm{font-size:21px; font-weight:900; margin-top:1mm;}
+.cover .uc .v{font-size:42px; font-weight:900; line-height:1; margin-top:3mm; letter-spacing:-.03em;}
+.cover .uc .v small{font-size:18px; font-weight:700;}
+.cover .uc .delta{font-size:10.5px; margin-top:2mm; opacity:.92;}
+.cover .uc .meta{
+  font-size:10.5px; margin-top:3mm; padding-top:3mm;
+  border-top:1px solid rgba(255,255,255,.5); line-height:1.7;
+}
+.cover .uc .meta b{font-weight:800;}
+
+.cover .stats{
+  position:absolute; bottom:18mm; left:12mm; right:12mm;
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  background:#fff; border-radius:12px; border:1.5px solid var(--line);
+  padding:5mm 0;
+}
+.cover .stats .it{text-align:center; border-right:1px dashed var(--line);}
+.cover .stats .it:last-child{border-right:none;}
+.cover .stats .num{font-size:24px; font-weight:900; color:var(--a); letter-spacing:-.02em;}
+.cover .stats .num.r{color:var(--r);} .cover .stats .num.c{color:var(--c);}
+.cover .stats .num.up{color:var(--up-d);} .cover .stats .num.dn{color:var(--dn-d);}
+.cover .stats .num small{font-size:13px; font-weight:700; color:var(--text);}
+.cover .stats .lbl{font-size:9.5px; color:var(--muted); letter-spacing:.05em; margin-top:1mm;}
+
+.cover .pf{background:var(--a); color:#fff; border-top:none;}
+.cover .pf .br{color:var(--a-acc);}
+
+/* ========== Reusable components ========== */
+.card-base{background:#fff; border-radius:12px; border:1.5px solid var(--line); padding:5mm;}
+.card-r{background:var(--r-bg); border-color:var(--r-l);}
+.card-c{background:var(--c-bg); border-color:var(--c-l);}
+.card-i{background:var(--i-bg); border-color:var(--i-l);}
+.card-up{background:var(--up-bg); border-color:var(--up-l);}
+.card-dn{background:var(--dn-bg); border-color:var(--dn-l);}
+
+.h-r,.h-c,.h-i,.h-a,.h-up,.h-dn{padding-left:3mm; margin-bottom:3mm; font-size:13px; font-weight:900; letter-spacing:.04em; border-left:5px solid var(--a);}
+.h-r{border-left-color:var(--r);}
+.h-c{border-left-color:var(--c);}
+.h-i{border-left-color:var(--i);}
+.h-a{border-left-color:var(--a);}
+.h-up{border-left-color:var(--up);}
+.h-dn{border-left-color:var(--dn);}
+
+.tag-r,.tag-c,.tag-i,.tag-a,.tag-up,.tag-dn{
+  display:inline-block; font-size:10px; font-weight:800; letter-spacing:.18em;
+  padding:1mm 3mm; border-radius:3px; color:#fff;
+}
+.tag-r{background:var(--r);} .tag-c{background:var(--c);} .tag-i{background:var(--i);} .tag-a{background:var(--a); color:var(--a-acc);}
+.tag-up{background:var(--up);} .tag-dn{background:var(--dn);}
+
+.tbl{width:100%; border-collapse:collapse; font-size:10.5px;}
+.tbl th{background:var(--a); color:#fff; padding:2mm 2mm; text-align:left; font-weight:700; font-size:10px;}
+.tbl th.r-h{background:var(--r);} .tbl th.c-h{background:var(--c);} .tbl th.i-h{background:var(--i);}
+.tbl th.up-h{background:var(--up);} .tbl th.dn-h{background:var(--dn);}
+.tbl td{padding:1.8mm 2mm; border-bottom:1px solid var(--line); background:#fff;}
+.tbl tr:nth-child(even) td{background:var(--paper-2);}
+.tbl .rk{width:8mm; font-weight:900; text-align:center; color:var(--muted);}
+.tbl .rk.r{color:var(--r-d);} .tbl .rk.c{color:var(--c-d);} .tbl .rk.i{color:var(--i-d);}
+.tbl .rk.up{color:var(--up-d);} .tbl .rk.dn{color:var(--dn-d);}
+.tbl .nm{font-weight:600;}
+.tbl .v{text-align:right; font-variant-numeric:tabular-nums; font-weight:700;}
+.tbl .pos{color:var(--up-d);} .tbl .neg{color:var(--dn-d);}
+
+/* Mini bar list */
+.barlist{font-size:10.5px;}
+.barlist .row{
+  display:grid; grid-template-columns:24mm 1fr 11mm; gap:2mm; align-items:center;
+  padding:1.4mm 0; border-bottom:1px dashed var(--line);
+}
+.barlist .row:last-child{border-bottom:none;}
+.barlist .nm{font-weight:700;}
+.barlist .bg{height:5mm; background:var(--softgray); border-radius:3px; position:relative; overflow:hidden;}
+.barlist .axis{position:absolute; top:0; left:50%; width:1px; height:100%; background:#9CA3AF;}
+.barlist .br{position:absolute; top:0; height:100%; border-radius:2px;}
+.barlist .br.pos{left:50%;}
+.barlist .br.neg{right:50%;}
+.barlist .br.up{background:linear-gradient(90deg,var(--up-l),var(--up-d));}
+.barlist .br.dn{background:linear-gradient(90deg,var(--dn-d),var(--dn-l));}
+.barlist .v{text-align:right; font-weight:800; font-variant-numeric:tabular-nums;}
+.barlist .v.pos{color:var(--up-d);} .barlist .v.neg{color:var(--dn-d);}
+
+/* SVG annotation */
+.anno{font-size:9.5px; color:var(--muted); line-height:1.7; margin-top:3mm;}
+
+/* ============= Page 4 MAP ============= */
+.map-frame{
+  background:#fff; border:1.5px solid var(--line); border-radius:12px;
+  padding:4mm 4mm 3mm; position:relative;
+}
+.legend-h{
+  display:flex; align-items:center; gap:0; margin:0; flex-wrap:wrap;
+  font-size:9.5px;
+}
+.legend-h .ls{
+  display:flex; align-items:center; gap:1mm; padding:0 3mm 0 0;
+}
+.legend-h .sw{width:11px; height:11px; border-radius:2px; display:inline-block;}
+.swr-hu4{background:var(--hu4);} .swr-hu3{background:var(--hu3);} .swr-hu2{background:var(--hu2);} .swr-hu1{background:var(--hu1);}
+.swr-hn{background:var(--hn);}
+.swr-hd1{background:var(--hd1);} .swr-hd2{background:var(--hd2);} .swr-hd3{background:var(--hd3);} .swr-hd4{background:var(--hd4);}
+.swr-na{background:var(--hna); border:1px dashed #aaa;}
+
+/* SVG map styles */
+svg.iwate path.m{stroke:#fff; stroke-width:0.7; vector-effect:non-scaling-stroke; transition:opacity .2s;}
+svg.iwate path.m.hu4{fill:var(--hu4);}
+svg.iwate path.m.hu3{fill:var(--hu3);}
+svg.iwate path.m.hu2{fill:var(--hu2);}
+svg.iwate path.m.hu1{fill:var(--hu1);}
+svg.iwate path.m.hn{fill:var(--hn);}
+svg.iwate path.m.hd1{fill:var(--hd1);}
+svg.iwate path.m.hd2{fill:var(--hd2);}
+svg.iwate path.m.hd3{fill:var(--hd3);}
+svg.iwate path.m.hd4{fill:var(--hd4);}
+svg.iwate path.m.na{fill:var(--hna); stroke-dasharray:2 2; stroke:#A09475;}
+svg.iwate text.lbl{font-family:"Yu Gothic UI","Hiragino Sans",sans-serif; font-size:11px; font-weight:800; fill:#1F2937; pointer-events:none; paint-order:stroke; stroke:#FFF8EC; stroke-width:3.2; stroke-linejoin:round;}
+svg.iwate text.val{font-family:sans-serif; font-size:9.8px; font-weight:900; fill:#1F2937; pointer-events:none; paint-order:stroke; stroke:#FFF8EC; stroke-width:3; stroke-linejoin:round;}
+
+/* Hot/Cold ribbons */
+.ribbon{display:inline-block; padding:1mm 4mm; border-radius:3px; font-size:11px; font-weight:800; letter-spacing:.06em; color:#fff;}
+.ribbon.hot{background:var(--hu4);}
+.ribbon.cold{background:var(--hd4);}
+
+/* Distribution chart (SVG) */
+.dist-svg{width:100%; height:auto;}
+.dist-tag{font-size:9px; color:var(--muted);}
+
+/* Misc */
+.row-2{display:grid; grid-template-columns:1fr 1fr; gap:5mm;}
+.row-3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:5mm;}
+.note{font-size:9.5px; color:var(--muted); line-height:1.65;}
+.kv{display:grid; grid-template-columns:auto 1fr; gap:2mm 4mm; font-size:11px;}
+.kv .k{color:var(--muted); font-weight:700;}
+.kv .v{font-weight:700;}
+
+/* Story (P6) */
+.story{position:relative; padding:5mm 5mm 5mm 8mm; border-radius:14px;}
+.story::before{content:""; position:absolute; left:0; top:5mm; bottom:5mm; width:4px; border-radius:2px;}
+.story.s-r{background:var(--r-bg);} .story.s-r::before{background:var(--r);}
+.story.s-c{background:var(--c-bg);} .story.s-c::before{background:var(--c);}
+.story.s-i{background:var(--i-bg);} .story.s-i::before{background:var(--i);}
+.story h3{font-size:14px; font-weight:900; margin-bottom:2mm;}
+.story.s-r h3{color:var(--r-d);} .story.s-c h3{color:var(--c-d);} .story.s-i h3{color:var(--i-d);}
+.story p{font-size:11px; line-height:1.85;}
+.story .pop{
+  display:inline-block; margin-top:3mm; padding:2mm 4mm; border-radius:8px;
+  font-size:10px; font-weight:800;
+}
+.story.s-r .pop{background:var(--r); color:#fff;}
+.story.s-c .pop{background:var(--c); color:#fff;}
+.story.s-i .pop{background:var(--i); color:#fff;}
+
+/* Compare bars (value on right, bar pure visual) */
+.cmp{display:grid; grid-template-columns:22mm 1fr 12mm; gap:2mm; align-items:center; font-size:10px; padding:0.4mm 0;}
+.cmp .lab{font-weight:700;}
+.cmp .bg{height:5mm; background:var(--softgray); border-radius:3px; position:relative;}
+.cmp .br{height:100%; border-radius:3px;}
+.cmp .v{font-weight:800; font-size:10.5px; font-variant-numeric:tabular-nums; color:#1F2937;}
+.cmp .v.r{color:var(--r-d);} .cmp .v.c{color:var(--c-d);} .cmp .v.i{color:var(--i-d);}
+.cmp.iwa .lab{font-weight:900; padding-left:4mm; position:relative;}
+.cmp.iwa .lab::before{content:"●"; position:absolute; left:0;}
+.cmp.iwa.iwa-r .lab,.cmp.iwa.iwa-r .lab::before{color:var(--r-d);}
+.cmp.iwa.iwa-c .lab,.cmp.iwa.iwa-c .lab::before{color:var(--c-d);}
+.cmp.iwa.iwa-i .lab,.cmp.iwa.iwa-i .lab::before{color:var(--i-d);}
+.cmp.iwa .v{font-size:12px;}
+
+/* ========= Helpers ========= */
+.gap-s{margin-top:3mm;} .gap-m{margin-top:5mm;} .gap-l{margin-top:7mm;}
+.center{text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- =============== PAGE 1 — COVER =============== -->
+<section class="page cover">
+  <div class="strap">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="blob b4"></div>
+    <div class="stamp">
+      <span class="tag">IWATE LAND PRICE REPORT</span>
+      <span class="y">REIWA 8</span>
+      <h1>令和8年<br>岩手県地価公示レポート</h1>
+      <span class="sub">価格時点：令和8年1月1日 ／ 令和8年3月18日 公表</span>
+      <div class="credit">
+        <span class="lab">EDITORIAL ／ DESIGN</span>
+        <span class="who">GREO</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">3 YEARS IN A ROW ／ 全用途 3年連続プラス</div>
+    <div class="big"><span class="sym">+</span>0.2<span class="pct">％</span></div>
+    <div class="lead">
+      全用途183地点の平均変動率は <b>＋0.2％</b>。<br>
+      住宅地は4年連続上昇、工業地は9年連続上昇。一方で商業地は <b>33年連続下落</b>。<br>
+      盛岡都市圏と沿岸・県北で<b>明確な二極化</b>が進行しています。
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="uc r">
+      <div class="label">RESIDENTIAL ／ 住宅地</div>
+      <div class="nm">住宅地</div>
+      <div class="v">+0.3<small>％</small></div>
+      <div class="delta">前年（R7）+0.6％ ／ 4年連続上昇／上昇率はやや縮小</div>
+      <div class="meta">調査125地点中 <b>59地点</b>が上昇<br>横ばい <b>16地点</b> ／ 下落 <b>50地点</b></div>
+    </div>
+    <div class="uc c">
+      <div class="label">COMMERCIAL ／ 商業地</div>
+      <div class="nm">商業地</div>
+      <div class="v">-0.3<small>％</small></div>
+      <div class="delta">前年（R7）-0.3％ ／ 33年連続下落／下落率は横ばい</div>
+      <div class="meta">調査53地点中 <b>18地点</b>が上昇<br>盛岡駅前通で <b>+11.7％</b> のジャンプ</div>
+    </div>
+    <div class="uc i">
+      <div class="label">INDUSTRIAL ／ 工業地</div>
+      <div class="nm">工業地</div>
+      <div class="v">+3.0<small>％</small></div>
+      <div class="delta">前年（R7）+2.7％ ／ 9年連続上昇／上昇率拡大</div>
+      <div class="meta">4地点中 <b>3地点</b>が上昇／1地点横ばい<br>東北道沿いの物流軸が好調</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="it"><div class="num">183<small>地点</small></div><div class="lbl">調査標準地数</div></div>
+    <div class="it"><div class="num">25<small>市町村</small></div><div class="lbl">調査対象市町村</div></div>
+    <div class="it"><div class="num up">+11.7<small>％</small></div><div class="lbl">最大上昇（盛岡駅前通／商業）</div></div>
+    <div class="it"><div class="num dn">-4.6<small>％</small></div><div class="lbl">最大下落（岩手町／商業）</div></div>
+  </div>
+
+  <div class="pf">
+    <span>令和8年地価公示結果（岩手県）</span>
+    <span class="br">REPORT - IWATE / 01</span>
+    <span>出典：岩手県環境生活部 環境保全課</span>
+  </div>
+</section>
+
+<!-- =============== PAGE 2 — TREND =============== -->
+<section class="page">
+  <div class="ph">
+    <div class="num">02</div>
+    <h2>過去20年の地価トレンド<small>住宅地・商業地 ／ 岩手 vs 全国</small></h2>
+    <div class="spacer"></div>
+    <div class="pgno"><b>02</b>/06 TREND</div>
+  </div>
+  <div class="body">
+    <div class="card-base card-r">
+      <div class="h-r"><span class="tag-r">RESIDENTIAL</span>&nbsp;&nbsp;住宅地：岩手は <b style="color:var(--r-d);">+0.3％</b> で4年連続プラス、全国（+2.1％）との差は依然大きい</div>
+      <svg viewBox="0 0 700 280" width="100%" height="55mm" style="display:block;">
+        <defs>
+          <linearGradient id="rgrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#FBF6FC"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+        </defs>
+        <!-- plot bg: y=20 to y=240 (220 high), x=60 to x=680 (620 wide) -->
+        <!-- y range -10 to +5 (15 units), 220/15=14.667 px/unit, y(0)=20+5*14.667=93.33 -->
+        <rect x="60" y="20" width="620" height="220" fill="url(#rgrad)" rx="3"/>
+        <g stroke="#E5DCC0" stroke-width="0.6" stroke-dasharray="2 2">
+          <line x1="60" y1="49" x2="680" y2="49"/>
+          <line x1="60" y1="78" x2="680" y2="78"/>
+          <line x1="60" y1="137" x2="680" y2="137"/>
+          <line x1="60" y1="167" x2="680" y2="167"/>
+          <line x1="60" y1="196" x2="680" y2="196"/>
+          <line x1="60" y1="225" x2="680" y2="225"/>
+        </g>
+        <!-- 0 axis -->
+        <line x1="60" y1="107" x2="680" y2="107" stroke="#1F2937" stroke-width="1.4"/>
+        <g font-size="10" fill="#6B7280">
+          <text x="55" y="24" text-anchor="end">+5</text>
+          <text x="55" y="82" text-anchor="end">+1</text>
+          <text x="55" y="111" text-anchor="end">0</text>
+          <text x="55" y="170" text-anchor="end">-3</text>
+          <text x="55" y="228" text-anchor="end">-7</text>
+        </g>
+        <!-- National (gray) -->
+        <polyline fill="none" stroke="#9B8E73" stroke-width="2.0" stroke-dasharray="4 3"
+          points="60,106 93,88 125,154 158,168 191,147 223,141 256,131 288,116 321,113 354,110 386,107 419,103 452,98 484,95 517,113 550,100 582,86 615,77 647,76 680,76"/>
+        <!-- Iwate (orange filled area + line) -->
+        <polyline fill="rgba(142,36,170,.16)" stroke="none"
+          points="60,107 60,155 93,152 125,163 158,176 191,179 223,177 256,147 288,121 321,114 354,114 386,114 419,116 452,114 484,108 517,114 550,108 582,106 615,93 647,96 680,103 680,107"/>
+        <polyline fill="none" stroke="#8E24AA" stroke-width="2.8"
+          points="60,155 93,152 125,163 158,176 191,179 223,177 256,147 288,121 321,114 354,114 386,114 419,116 452,114 484,108 517,114 550,108 582,106 615,93 647,96 680,103"/>
+        <g fill="#8E24AA">
+          <circle cx="60" cy="155" r="2.5"/><circle cx="93" cy="152" r="2.5"/><circle cx="125" cy="163" r="2.5"/>
+          <circle cx="158" cy="176" r="2.5"/><circle cx="191" cy="179" r="2.5"/><circle cx="223" cy="177" r="2.5"/>
+          <circle cx="256" cy="147" r="2.5"/><circle cx="288" cy="121" r="2.5"/><circle cx="321" cy="114" r="2.5"/>
+          <circle cx="354" cy="114" r="2.5"/><circle cx="386" cy="114" r="2.5"/><circle cx="419" cy="116" r="2.5"/>
+          <circle cx="452" cy="114" r="2.5"/><circle cx="484" cy="108" r="2.5"/><circle cx="517" cy="114" r="2.5"/>
+          <circle cx="550" cy="108" r="2.5"/><circle cx="582" cy="106" r="2.5"/><circle cx="615" cy="93" r="2.5"/>
+          <circle cx="647" cy="96" r="2.5"/><circle cx="680" cy="103" r="3.6" stroke="#fff" stroke-width="1.4"/>
+        </g>
+        <text x="675" y="98" font-size="11" font-weight="800" fill="#6A1B9A" text-anchor="end">+0.3%</text>
+        <text x="675" y="69" font-size="11" font-weight="800" fill="#9B8E73" text-anchor="end">全国 +2.1%</text>
+        <!-- X labels -->
+        <g font-size="9" fill="#6B7280" text-anchor="middle">
+          <text x="60" y="258">H19</text><text x="125" y="258">H21</text><text x="191" y="258">H23</text>
+          <text x="256" y="258">H25</text><text x="321" y="258">H27</text><text x="386" y="258">H29</text>
+          <text x="452" y="258">H31</text><text x="517" y="258">R3</text><text x="582" y="258">R5</text>
+          <text x="647" y="258">R7</text><text x="680" y="258">R8</text>
+        </g>
+        <!-- legend top right -->
+        <g transform="translate(440,30)" font-size="10">
+          <rect x="0" y="0" width="18" height="3" fill="#8E24AA"/>
+          <text x="22" y="4" fill="#1F2937" font-weight="700">岩手県（住宅）</text>
+          <line x1="120" y1="2" x2="138" y2="2" stroke="#9B8E73" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="142" y="4" fill="#1F2937" font-weight="700">全国（住宅）</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="card-base card-c gap-s">
+      <div class="h-c"><span class="tag-c">COMMERCIAL</span>&nbsp;&nbsp;商業地：岩手は <b style="color:var(--c-d);">-0.3％</b> と33年連続下落、ただしR2以降は下落幅ほぼフラット化</div>
+      <svg viewBox="0 0 700 280" width="100%" height="55mm" style="display:block;">
+        <defs>
+          <linearGradient id="cgrad" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#F4FAF9"/>
+            <stop offset="100%" stop-color="#FFFFFF"/>
+          </linearGradient>
+        </defs>
+        <!-- y range -8 to +6 (14 units), 220/14=15.71, y(0)=20+6*15.71=114.3 -->
+        <rect x="60" y="20" width="620" height="220" fill="url(#cgrad)" rx="3"/>
+        <g stroke="#E5DCC0" stroke-width="0.6" stroke-dasharray="2 2">
+          <line x1="60" y1="51" x2="680" y2="51"/>
+          <line x1="60" y1="83" x2="680" y2="83"/>
+          <line x1="60" y1="146" x2="680" y2="146"/>
+          <line x1="60" y1="177" x2="680" y2="177"/>
+          <line x1="60" y1="208" x2="680" y2="208"/>
+        </g>
+        <line x1="60" y1="114" x2="680" y2="114" stroke="#1F2937" stroke-width="1.4"/>
+        <g font-size="10" fill="#6B7280">
+          <text x="55" y="24" text-anchor="end">+6</text>
+          <text x="55" y="55" text-anchor="end">+4</text>
+          <text x="55" y="118" text-anchor="end">0</text>
+          <text x="55" y="181" text-anchor="end">-4</text>
+          <text x="55" y="244" text-anchor="end">-8</text>
+        </g>
+        <!-- National (gray dashed) -->
+        <polyline fill="none" stroke="#9B8E73" stroke-width="2.0" stroke-dasharray="4 3"
+          points="60,78 93,55 125,188 158,210 191,174 223,163 256,147 288,122 321,114 354,100 386,92 419,84 452,70 484,65 517,127 550,108 582,86 615,65 647,52 680,46"/>
+        <!-- Iwate area + line -->
+        <polyline fill="rgba(0,137,123,.16)" stroke="none"
+          points="60,114 60,231 93,216 125,226 158,243 191,234 223,224 256,189 288,169 321,149 354,141 386,142 419,141 452,133 484,125 517,141 550,130 582,128 615,122 647,119 680,119 680,114"/>
+        <polyline fill="none" stroke="#00897B" stroke-width="2.8"
+          points="60,231 93,216 125,226 158,243 191,234 223,224 256,189 288,169 321,149 354,141 386,142 419,141 452,133 484,125 517,141 550,130 582,128 615,122 647,119 680,119"/>
+        <g fill="#00897B">
+          <circle cx="60" cy="231" r="2.5"/><circle cx="93" cy="216" r="2.5"/><circle cx="125" cy="226" r="2.5"/>
+          <circle cx="158" cy="243" r="2.5"/><circle cx="191" cy="234" r="2.5"/><circle cx="223" cy="224" r="2.5"/>
+          <circle cx="256" cy="189" r="2.5"/><circle cx="288" cy="169" r="2.5"/><circle cx="321" cy="149" r="2.5"/>
+          <circle cx="354" cy="141" r="2.5"/><circle cx="386" cy="142" r="2.5"/><circle cx="419" cy="141" r="2.5"/>
+          <circle cx="452" cy="133" r="2.5"/><circle cx="484" cy="125" r="2.5"/><circle cx="517" cy="141" r="2.5"/>
+          <circle cx="550" cy="130" r="2.5"/><circle cx="582" cy="128" r="2.5"/><circle cx="615" cy="122" r="2.5"/>
+          <circle cx="647" cy="119" r="2.5"/><circle cx="680" cy="119" r="3.6" stroke="#fff" stroke-width="1.4"/>
+        </g>
+        <text x="675" y="113" font-size="11" font-weight="800" fill="#00695C" text-anchor="end">-0.3%</text>
+        <text x="675" y="40" font-size="11" font-weight="800" fill="#9B8E73" text-anchor="end">全国 +4.3%</text>
+        <g font-size="9" fill="#6B7280" text-anchor="middle">
+          <text x="60" y="258">H19</text><text x="125" y="258">H21</text><text x="191" y="258">H23</text>
+          <text x="256" y="258">H25</text><text x="321" y="258">H27</text><text x="386" y="258">H29</text>
+          <text x="452" y="258">H31</text><text x="517" y="258">R3</text><text x="582" y="258">R5</text>
+          <text x="647" y="258">R7</text><text x="680" y="258">R8</text>
+        </g>
+        <g transform="translate(440,30)" font-size="10">
+          <rect x="0" y="0" width="18" height="3" fill="#00897B"/>
+          <text x="22" y="4" fill="#1F2937" font-weight="700">岩手県（商業）</text>
+          <line x1="120" y1="2" x2="138" y2="2" stroke="#9B8E73" stroke-width="2" stroke-dasharray="3 2"/>
+          <text x="142" y="4" fill="#1F2937" font-weight="700">全国（商業）</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="row-2 gap-s">
+      <div class="card-base">
+        <div class="h-r">住宅地・変動率分布（全県125地点）</div>
+        <svg viewBox="0 0 320 130" width="100%" height="33mm">
+          <!-- baseline at y=110 -->
+          <line x1="20" y1="110" x2="316" y2="110" stroke="#1F2937" stroke-width="1"/>
+          <line x1="168" y1="20" x2="168" y2="110" stroke="#9CA3AF" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <!-- 9 buckets, each 32px wide (288/9=32). -->
+          <!-- bar pair: R7 (lighter) and R8 (darker), each 11px wide, gap 1px between, centered in bucket -->
+          <!-- max value 36, scale: 80/36 = 2.22 px/unit -->
+          <g>
+            <!-- bucket centers at x = 20 + 16 + i*32 -->
+            <!-- buckets values [r8,r7]: -->
+            <!-- 0: [0,0]   -5+ -->
+            <!-- 1: [9,9]   -3..-5 -->
+            <!-- 2: [25,23] -1..-3 -->
+            <!-- 3: [14,15] 0..-1 -->
+            <!-- 4: [16,13] ±0 -->
+            <!-- 5: [10,10] 0..+1 -->
+            <!-- 6: [36,32] +1..+3 -->
+            <!-- 7: [11,18] +3..+5 -->
+            <!-- 8: [2,5]   +5+ -->
+            <!-- bar y = 110 - val*2.22 -->
+            <!-- pair x: bucket center -11 (R7 -10..-22 of center? let me arrange) Each bucket: R7 at x = center-12 (width 11), R8 at x = center (width 11) with overlap protection -->
+            <!-- bucket 0 -->
+            <g><rect x="22" y="110" width="9" height="0" fill="#BA68C8"/><rect x="33" y="110" width="9" height="0" fill="#8E24AA"/></g>
+            <!-- bucket 1: r7=9, r8=9 -->
+            <g><rect x="54" y="90" width="9" height="20" fill="#BA68C8"/><rect x="65" y="90" width="9" height="20" fill="#8E24AA"/></g>
+            <!-- 2: r7=23, r8=25 -->
+            <g><rect x="86" y="59" width="9" height="51" fill="#BA68C8"/><rect x="97" y="55" width="9" height="55" fill="#8E24AA"/></g>
+            <!-- 3: r7=15, r8=14 -->
+            <g><rect x="118" y="76" width="9" height="34" fill="#BA68C8"/><rect x="129" y="79" width="9" height="31" fill="#8E24AA"/></g>
+            <!-- 4: r7=13, r8=16 -->
+            <g><rect x="150" y="81" width="9" height="29" fill="#BA68C8"/><rect x="161" y="74" width="9" height="36" fill="#8E24AA"/></g>
+            <!-- 5: r7=10, r8=10 -->
+            <g><rect x="182" y="88" width="9" height="22" fill="#BA68C8"/><rect x="193" y="88" width="9" height="22" fill="#8E24AA"/></g>
+            <!-- 6: r7=32, r8=36 (max) -->
+            <g><rect x="214" y="39" width="9" height="71" fill="#BA68C8"/><rect x="225" y="30" width="9" height="80" fill="#8E24AA"/></g>
+            <!-- 7: r7=18, r8=11 -->
+            <g><rect x="246" y="70" width="9" height="40" fill="#BA68C8"/><rect x="257" y="86" width="9" height="24" fill="#8E24AA"/></g>
+            <!-- 8: r7=5, r8=2 -->
+            <g><rect x="278" y="99" width="9" height="11" fill="#BA68C8"/><rect x="289" y="106" width="9" height="4" fill="#8E24AA"/></g>
+          </g>
+          <!-- bucket labels -->
+          <g font-size="7" fill="#6B7280" text-anchor="middle">
+            <text x="36" y="120">-5↓</text><text x="68" y="120">-3〜</text><text x="100" y="120">-1〜</text>
+            <text x="132" y="120">0〜</text><text x="164" y="120">±0</text><text x="196" y="120">〜+1</text>
+            <text x="228" y="120">〜+3</text><text x="260" y="120">〜+5</text><text x="292" y="120">+5↑</text>
+          </g>
+          <!-- value labels for top -->
+          <g font-size="8" fill="#1F2937" font-weight="800" text-anchor="middle">
+            <text x="100" y="51">25</text>
+            <text x="228" y="26">36</text>
+          </g>
+          <!-- legend -->
+          <g transform="translate(20,10)" font-size="8">
+            <rect x="0" y="0" width="9" height="9" fill="#BA68C8"/><text x="13" y="8" fill="#1F2937">R7</text>
+            <rect x="32" y="0" width="9" height="9" fill="#8E24AA"/><text x="45" y="8" fill="#1F2937">R8</text>
+            <text x="270" y="8" fill="#6B7280" text-anchor="end">↓下落 ｜ 上昇↑</text>
+          </g>
+        </svg>
+        <div class="anno">下落側 <b style="color:var(--dn-d);">48地点</b> ／ 横ばい <b>16地点</b> ／ 上昇側 <b style="color:var(--up-d);">59地点</b>。「+1〜+3％」帯が R8で<b>36地点</b>と最多。一方で「+3〜+5％」はR7=18→R8=11と縮小、上昇率の鈍化が読み取れます。</div>
+      </div>
+
+      <div class="card-base">
+        <div class="h-c">商業地・変動率分布（全県53地点）</div>
+        <svg viewBox="0 0 320 130" width="100%" height="33mm">
+          <line x1="20" y1="110" x2="316" y2="110" stroke="#1F2937" stroke-width="1"/>
+          <line x1="168" y1="20" x2="168" y2="110" stroke="#9CA3AF" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <!-- max ~19, scale: 80/19=4.21 px/unit -->
+          <!-- 0: [0,1] / 1: [4,4] / 2: [19,16] / 3: [6,6] / 4: [5,7] / 5: [8,6] / 6: [7,10] / 7: [1,1] / 8: [1,1] -->
+          <g>
+            <g><rect x="22" y="110" width="9" height="0" fill="#B2DFDB"/><rect x="33" y="106" width="9" height="4" fill="#00897B"/></g>
+            <g><rect x="54" y="93" width="9" height="17" fill="#B2DFDB"/><rect x="65" y="93" width="9" height="17" fill="#00897B"/></g>
+            <g><rect x="86" y="43" width="9" height="67" fill="#B2DFDB"/><rect x="97" y="30" width="9" height="80" fill="#00897B"/></g>
+            <g><rect x="118" y="85" width="9" height="25" fill="#B2DFDB"/><rect x="129" y="85" width="9" height="25" fill="#00897B"/></g>
+            <g><rect x="150" y="80" width="9" height="30" fill="#B2DFDB"/><rect x="161" y="89" width="9" height="21" fill="#00897B"/></g>
+            <g><rect x="182" y="85" width="9" height="25" fill="#B2DFDB"/><rect x="193" y="76" width="9" height="34" fill="#00897B"/></g>
+            <g><rect x="214" y="68" width="9" height="42" fill="#B2DFDB"/><rect x="225" y="80" width="9" height="30" fill="#00897B"/></g>
+            <g><rect x="246" y="106" width="9" height="4" fill="#B2DFDB"/><rect x="257" y="106" width="9" height="4" fill="#00897B"/></g>
+            <g><rect x="278" y="106" width="9" height="4" fill="#B2DFDB"/><rect x="289" y="106" width="9" height="4" fill="#00897B"/></g>
+          </g>
+          <g font-size="7" fill="#6B7280" text-anchor="middle">
+            <text x="36" y="120">-5↓</text><text x="68" y="120">-3〜</text><text x="100" y="120">-1〜</text>
+            <text x="132" y="120">0〜</text><text x="164" y="120">±0</text><text x="196" y="120">〜+1</text>
+            <text x="228" y="120">〜+3</text><text x="260" y="120">〜+5</text><text x="292" y="120">+5↑</text>
+          </g>
+          <g font-size="8" fill="#1F2937" font-weight="800" text-anchor="middle">
+            <text x="100" y="26">19</text>
+            <text x="295" y="103">★</text>
+          </g>
+          <g transform="translate(20,10)" font-size="8">
+            <rect x="0" y="0" width="9" height="9" fill="#B2DFDB"/><text x="13" y="8" fill="#1F2937">R7</text>
+            <rect x="32" y="0" width="9" height="9" fill="#00897B"/><text x="45" y="8" fill="#1F2937">R8</text>
+            <text x="270" y="8" fill="#6B7280" text-anchor="end">↓下落 ｜ 上昇↑</text>
+          </g>
+        </svg>
+        <div class="anno">下落側 <b style="color:var(--dn-d);">29地点</b> ／ 横ばい <b>5地点</b> ／ 上昇側 <b style="color:var(--up-d);">18地点</b>。<br>右端「+5％超」枠の★は <b>盛岡駅前通(+11.7％)</b>。この1点が全県平均を支えている構造。</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span>令和8年地価公示結果（岩手県）</span>
+    <span class="br">REPORT - IWATE / 02</span>
+    <span>出典：用途別平均変動率の推移／変動率分布状況</span>
+  </div>
+</section>
+
+<!-- =============== PAGE 3 — REAL MAP =============== -->
+<section class="page">
+  <div class="ph">
+    <div class="num h">03</div>
+    <h2>岩手県・市町村ヒートマップ<small>住宅地の平均変動率（％）／実地図ベース</small></h2>
+    <div class="spacer"></div>
+    <div class="pgno"><b>03</b>/06 MAP</div>
+  </div>
+  <div class="body" style="padding:6mm 10mm 6mm 10mm; display:grid; grid-template-columns:115mm 1fr; gap:5mm;">
+    <div class="map-frame">
+      <div style="text-align:center; font-size:11px; font-weight:800; color:var(--text); margin-bottom:2mm; letter-spacing:.05em;">
+        <span class="ribbon hot">HOT</span>&nbsp;県央が真っ赤、沿岸・県北が真っ青&nbsp;<span class="ribbon cold">COLD</span>
+      </div>
+      <svg class="iwate" viewBox="0 0 560 854" width="100%" height="auto" style="display:block; max-height:230mm;">
+        <!-- prefecture outline (thick frame) -->
+        <g>
+          <path class="m hu2" d="M306.6,290.7 305.9,302.7 302.5,306.8 298.5,304.1 289.7,307.2 280.7,304.3 278.2,306.7 272.4,307.7 271.6,305.9 269.8,306.3 265.8,313.0 262.8,313.5 257.9,307.6 252.2,310.1 251.8,304.4 254.9,301.5 248.4,297.3 247.5,285.0 245.6,285.0 244.6,280.1 236.4,279.9 236.3,281.7 228.7,278.6 226.2,281.0 223.4,278.1 217.7,278.6 217.9,275.4 213.3,268.0 206.3,267.1 203.0,268.7 207.8,280.2 205.7,279.4 200.9,282.2 194.7,290.2 190.0,289.5 181.7,291.7 185.8,300.8 186.5,309.4 192.4,309.3 194.9,318.0 200.4,317.2 202.9,319.8 202.4,324.4 200.1,326.2 205.4,326.1 204.7,328.4 206.8,329.6 205.4,331.7 207.6,339.8 206.7,345.0 201.0,346.4 199.6,343.7 192.9,345.5 188.3,353.2 190.8,354.4 184.2,357.7 181.8,367.1 175.1,367.1 171.6,363.8 170.4,365.3 175.1,367.8 174.2,373.4 176.1,376.3 162.9,383.1 156.1,377.4 150.1,382.0 149.7,386.2 151.9,387.0 143.4,394.5 148.2,396.5 152.0,403.0 159.7,399.9 160.1,396.8 163.6,400.4 162.5,404.1 170.3,410.0 182.7,410.1 191.1,402.7 194.3,402.1 195.7,405.6 199.5,406.8 201.4,410.1 211.4,411.5 212.3,416.9 217.0,421.1 218.4,427.9 219.8,425.6 231.1,423.8 245.5,435.5 249.2,430.5 248.5,424.8 250.7,422.9 260.1,436.4 258.5,440.0 264.7,438.7 268.9,442.5 276.1,442.3 283.1,438.2 295.1,437.7 298.9,439.8 301.2,444.1 305.8,442.6 307.1,441.1 305.1,434.1 300.0,431.5 296.7,425.8 291.4,421.8 272.0,411.9 270.4,406.2 279.5,394.8 288.9,391.2 297.1,382.3 297.3,376.8 292.0,373.7 293.7,368.7 291.9,364.1 294.2,360.6 292.9,355.4 297.2,349.8 302.1,351.1 313.2,346.1 321.5,346.9 322.8,342.0 325.8,340.7 327.2,334.3 330.7,332.8 330.4,326.2 332.7,325.1 339.3,326.8 341.2,323.8 338.6,320.7 337.2,312.8 332.5,303.1 333.3,291.7 325.2,290.0 323.3,293.6 319.8,294.1 312.5,290.0 306.6,290.7Z"/>
+          <path class="m hd2" d="M512.4,391.7 512.5,393.6 512.4,391.7ZM301.2,444.1 305.8,448.7 313.4,446.4 328.5,447.2 331.2,457.4 341.7,463.5 350.3,462.5 365.8,475.7 367.4,480.4 372.2,480.3 371.7,484.1 379.0,490.8 380.3,495.4 387.3,498.3 390.3,496.0 398.5,504.3 413.6,500.3 406.3,485.1 409.3,473.0 419.0,469.6 420.4,462.3 423.4,460.7 425.4,455.4 449.0,448.6 455.6,450.8 469.0,444.2 471.8,444.3 479.9,451.8 496.2,449.9 500.7,453.3 506.2,453.4 510.1,465.0 514.0,465.7 519.6,473.9 525.8,473.5 529.5,460.7 533.7,459.7 538.7,463.9 536.6,459.3 541.6,458.2 544.0,451.6 542.2,444.5 538.5,445.6 538.5,438.9 530.6,439.8 531.1,438.1 529.6,439.2 526.9,436.4 529.0,432.0 526.5,424.6 528.9,421.7 525.5,418.7 525.5,412.2 527.6,411.5 525.7,409.5 527.2,408.8 526.8,400.5 524.9,399.6 521.8,402.0 501.9,433.0 497.7,432.5 496.7,428.5 503.5,421.2 503.5,415.3 506.5,414.0 504.4,410.3 506.3,409.5 503.7,407.7 506.9,407.3 505.3,406.6 505.7,404.1 508.1,405.7 510.5,403.8 508.8,400.8 505.8,401.2 511.6,384.6 505.7,384.5 504.9,382.6 508.0,375.3 511.9,371.8 510.8,365.6 506.3,363.3 507.7,361.2 511.4,361.6 513.0,356.0 517.7,353.4 515.4,353.7 513.0,350.9 513.2,345.9 518.6,342.0 511.2,335.6 512.8,331.1 510.8,328.4 511.0,323.2 513.6,320.3 511.8,315.3 509.7,316.4 508.5,315.0 507.4,318.0 503.0,319.8 495.5,319.9 492.7,325.4 484.2,325.5 482.9,330.8 475.8,333.4 475.7,335.2 479.6,335.4 482.1,339.3 481.7,343.5 475.1,352.3 461.1,355.6 459.9,361.1 456.7,359.3 452.4,363.6 447.1,364.2 443.2,369.5 441.0,366.6 435.7,365.3 432.0,360.9 426.6,363.0 420.8,358.5 418.7,353.4 413.1,356.4 406.0,352.5 398.6,357.9 389.1,351.6 380.5,351.4 378.2,351.7 376.5,361.5 370.7,364.1 371.1,368.3 368.7,374.0 361.1,373.5 360.1,371.2 355.6,369.0 349.6,376.3 329.9,375.0 326.3,376.8 319.2,387.6 307.0,389.6 303.6,389.5 301.8,385.6 297.1,382.3 288.9,391.2 279.5,394.8 270.4,406.2 272.0,411.9 291.4,421.8 296.7,425.8 300.0,431.5 305.1,434.1 307.1,441.1 301.2,444.1Z"/>
+          <path class="m hd2" d="M510.2,567.1 508.3,568.3 511.2,570.0 512.4,568.9 510.2,567.1ZM487.6,628.3 488.2,627.1 485.5,626.2 476.1,628.5 472.9,626.5 472.6,624.0 467.3,623.7 469.5,621.2 467.2,619.7 467.5,616.6 474.5,618.6 476.2,620.8 477.5,617.7 475.8,615.5 481.5,617.2 485.9,613.1 490.1,612.2 489.2,608.7 493.6,608.2 497.9,611.1 500.0,607.9 496.6,599.2 502.4,596.8 504.8,597.6 506.2,595.3 494.1,596.4 492.3,599.4 490.4,597.4 487.4,601.4 484.8,600.0 484.6,596.5 477.1,597.3 475.9,596.3 480.9,594.2 481.0,592.3 479.0,587.7 475.0,586.6 475.5,584.3 482.2,585.1 484.1,587.3 485.9,585.3 486.3,587.2 489.0,587.6 490.8,585.2 487.8,581.1 489.9,580.2 489.5,578.4 481.7,575.8 482.1,572.7 475.1,569.8 476.4,567.7 478.6,568.9 482.0,566.9 486.1,569.6 488.1,566.6 495.0,566.8 496.7,563.7 506.0,565.1 508.3,562.3 507.3,559.6 510.6,552.6 515.2,546.9 510.4,549.1 508.1,553.3 502.0,553.8 500.6,551.9 496.4,557.1 488.5,555.6 484.4,559.6 484.0,557.6 481.7,558.9 478.4,555.9 479.0,552.9 485.6,549.4 479.6,547.5 473.8,550.2 464.6,543.7 461.9,543.9 458.0,538.9 453.5,539.3 446.7,536.0 439.0,537.3 439.2,533.0 433.5,528.1 429.6,529.3 423.0,527.4 420.9,517.7 412.8,520.1 402.5,517.1 400.0,519.8 394.3,520.7 393.1,522.6 394.8,523.9 391.1,527.5 391.5,534.0 389.0,535.8 388.5,545.0 390.9,546.5 390.6,552.3 393.0,557.4 390.9,561.0 393.0,562.8 403.7,564.4 399.0,573.7 405.2,584.4 404.5,587.5 407.9,588.6 407.6,598.5 409.7,603.6 405.9,610.2 410.9,610.9 416.0,618.1 416.9,625.5 422.0,631.8 437.1,628.7 440.7,630.8 450.0,631.4 453.7,629.3 474.1,635.3 487.6,628.3Z"/>
+          <path class="m hd4" d="M423.4,460.7 427.3,462.4 429.8,466.2 436.0,467.9 437.5,472.6 442.0,475.3 448.0,485.3 449.1,491.3 457.7,494.4 458.7,498.5 465.4,506.1 467.1,513.4 472.0,515.3 477.2,523.2 488.3,522.5 491.6,520.3 492.5,522.2 499.6,523.4 508.2,510.0 510.5,510.6 511.6,514.6 510.5,519.0 519.0,517.8 521.2,515.3 519.6,512.5 521.2,510.3 527.9,515.5 533.6,510.7 531.2,505.4 533.0,503.9 531.6,500.3 534.8,499.0 535.0,495.9 539.4,489.6 536.0,485.7 536.3,482.5 530.5,483.3 520.4,491.8 517.9,496.6 518.8,500.9 515.5,498.1 509.5,504.3 506.8,503.3 505.9,499.2 503.3,500.1 501.2,495.6 502.9,494.4 499.9,490.9 500.7,486.8 508.8,483.1 510.8,484.3 513.8,482.6 520.4,486.4 521.7,484.6 520.4,477.5 521.8,475.9 514.0,467.6 514.0,465.7 510.1,465.0 506.2,453.4 500.7,453.3 499.1,450.9 494.0,449.7 479.9,451.8 471.8,444.3 469.0,444.2 455.6,450.8 449.0,448.6 425.4,455.4 423.4,460.7ZM517.0,519.8 515.1,523.1 517.0,519.8Z"/>
+          <path class="m hd2" d="M297.1,382.3 301.8,385.6 303.6,389.5 307.0,389.6 319.2,387.6 326.3,376.8 329.9,375.0 349.6,376.3 355.6,369.0 360.1,371.2 361.1,373.5 368.7,374.0 371.1,368.3 370.7,364.1 376.5,361.5 378.2,351.7 380.5,351.4 389.1,351.6 398.6,357.9 406.0,352.5 413.1,356.4 418.7,353.4 420.8,358.5 426.6,363.0 432.0,360.9 435.7,365.3 441.0,366.6 443.2,369.5 447.1,364.2 452.4,363.6 456.7,359.3 459.9,361.1 461.1,355.6 475.1,352.3 481.7,343.5 482.1,339.3 479.6,335.4 475.7,335.2 475.8,333.4 482.9,330.8 484.2,325.5 492.7,325.4 495.5,319.9 507.4,318.0 510.1,310.6 507.0,304.9 508.9,304.4 507.7,301.6 509.2,299.0 506.2,289.0 502.1,287.7 496.4,290.3 486.0,300.5 478.5,302.5 472.9,294.9 473.3,298.6 475.2,299.4 471.6,300.9 467.9,297.7 458.4,294.9 458.1,292.5 454.3,289.9 453.0,281.0 448.2,281.6 446.7,284.5 444.0,282.5 435.2,285.2 431.8,282.8 437.1,266.2 436.6,258.4 439.3,255.5 443.1,243.3 440.6,233.9 446.6,226.5 427.9,221.3 426.1,218.0 420.1,222.3 420.0,225.5 416.1,225.7 414.0,228.6 409.9,226.4 407.4,229.1 402.3,224.6 390.0,229.5 386.5,228.0 384.7,223.8 381.1,224.3 376.8,220.1 372.8,219.5 367.6,221.5 361.1,213.5 356.7,210.9 353.9,212.1 347.7,210.1 343.2,210.9 341.4,213.9 342.3,216.9 349.0,222.4 350.5,228.8 360.3,242.6 364.4,254.6 362.0,256.6 359.7,264.0 353.1,267.9 354.9,274.1 350.4,280.0 337.1,276.5 332.2,280.1 327.3,279.7 324.4,283.6 326.4,288.5 325.2,290.0 333.3,291.7 332.5,303.1 337.2,312.8 338.6,320.7 341.2,323.8 339.3,326.8 332.7,325.1 330.4,326.2 330.7,332.8 327.2,334.3 325.8,340.7 322.8,342.0 321.5,346.9 313.2,346.1 306.7,350.2 302.1,351.1 297.7,349.4 295.5,351.9 292.9,355.4 294.5,358.0 291.9,364.1 293.7,368.7 292.0,373.7 297.3,376.8 297.1,382.3Z"/>
+          <path class="m hd2" d="M415.5,699.2 416.0,698.0 415.5,699.2ZM416.0,618.1 397.4,631.1 391.9,632.2 386.4,630.4 383.1,633.6 384.9,637.8 380.6,641.7 379.7,649.6 376.8,651.7 374.5,658.0 374.7,660.8 377.8,662.0 376.7,667.7 379.7,671.1 379.0,675.7 387.5,689.1 389.7,689.2 394.3,683.5 399.5,684.4 397.1,688.6 398.4,695.9 401.4,707.1 408.3,719.8 410.6,722.7 409.6,718.0 411.7,717.2 414.9,721.2 421.0,723.1 421.9,718.1 417.3,709.7 413.8,707.0 413.4,708.7 412.2,706.8 411.0,708.1 411.6,706.4 409.2,704.9 414.7,696.6 413.7,691.3 415.2,686.8 413.8,685.0 416.5,682.0 419.8,685.9 417.8,690.6 420.7,691.0 417.9,694.3 419.8,697.6 417.1,700.6 419.5,701.8 415.8,702.5 417.6,705.2 422.2,704.2 423.9,706.7 428.0,707.2 430.8,699.8 436.3,702.4 441.3,695.4 440.5,701.0 442.8,704.5 444.6,703.2 449.2,705.3 452.1,703.1 456.3,704.3 462.4,702.2 460.9,698.2 449.3,692.5 447.8,688.5 464.8,686.4 466.4,687.7 470.8,685.1 468.8,681.5 464.3,682.1 459.1,679.4 455.7,680.9 451.4,680.0 450.2,676.2 451.7,675.0 446.0,672.8 448.2,670.2 446.2,666.9 448.0,664.3 446.9,662.2 450.4,661.3 455.3,665.9 465.0,666.0 466.0,669.6 471.7,671.4 472.4,675.5 473.6,672.8 476.0,673.2 476.8,670.0 486.7,665.3 483.0,663.4 480.0,658.3 470.4,660.6 468.7,657.5 469.3,653.3 456.0,646.0 461.4,640.4 467.1,642.1 475.2,641.1 485.5,633.1 487.8,628.7 474.1,635.3 453.7,629.3 450.0,631.4 440.7,630.8 437.1,628.7 422.7,632.0 416.9,625.5 416.0,618.1Z"/>
+          <path class="m na" d="M502.1,287.7 494.6,272.2 495.6,266.7 494.1,266.1 496.7,259.5 502.3,259.9 501.4,257.3 503.1,256.5 501.1,255.6 501.0,243.3 498.6,238.0 492.3,240.6 490.0,245.4 481.6,244.9 477.2,249.3 474.9,248.7 471.1,252.0 469.2,243.2 460.8,246.8 458.2,245.2 456.0,247.4 442.9,244.2 441.6,245.4 440.1,253.5 436.6,258.4 437.1,266.2 431.8,282.8 433.7,284.5 444.0,282.5 446.7,284.5 448.2,281.6 453.0,281.0 454.3,289.9 458.1,292.5 458.4,294.9 467.9,297.7 471.6,300.9 475.2,299.4 473.3,298.6 472.9,294.9 478.5,302.5 486.0,300.5 496.4,290.3 502.1,287.7Z"/>
+          <path class="m na" d="M442.3,244.5 456.0,247.4 458.2,245.2 460.8,246.8 469.2,243.2 471.1,252.0 474.9,248.7 477.2,249.3 481.6,244.9 490.0,245.4 492.3,240.6 497.9,238.5 493.0,228.7 482.8,229.1 471.9,210.7 463.1,206.6 457.4,213.7 458.6,215.1 455.8,223.4 450.0,224.9 441.1,232.1 440.4,236.4 443.1,239.4 442.3,244.5Z"/>
+          <path class="m hu1" d="M258.5,440.0 254.2,443.1 255.9,445.8 253.3,446.6 251.3,451.6 253.0,459.1 251.0,465.7 255.0,470.4 252.0,473.1 252.1,477.5 248.4,482.9 243.5,482.8 241.7,479.5 231.1,481.8 223.8,479.9 218.1,475.3 207.8,472.3 208.1,470.3 195.6,469.5 184.7,471.4 180.2,467.7 176.0,468.1 174.2,462.7 175.4,461.3 173.8,460.7 170.4,464.0 165.6,461.4 154.9,463.0 149.2,460.6 147.3,456.9 134.7,452.5 128.5,459.5 118.0,456.2 116.4,453.8 108.0,459.0 105.0,458.7 101.5,465.2 103.7,470.1 99.9,474.4 101.5,476.8 100.4,479.5 102.3,480.3 103.4,488.1 110.3,491.3 107.0,497.7 111.6,507.8 111.8,513.5 108.9,516.3 108.7,520.4 111.5,525.8 110.2,528.5 113.2,539.2 120.7,543.0 126.0,541.6 132.2,544.2 134.9,543.1 143.1,549.0 160.6,553.3 167.6,558.9 165.3,552.2 166.3,549.9 171.0,548.9 171.2,546.7 175.2,545.4 175.6,542.2 179.3,541.0 188.0,546.7 197.8,547.3 201.3,545.3 203.5,546.9 203.8,545.1 207.3,544.6 205.1,537.0 207.4,536.2 208.1,542.3 213.0,539.6 211.1,542.0 216.1,550.3 214.0,555.1 215.4,558.8 212.6,560.2 212.2,563.1 216.5,561.8 221.4,563.8 224.2,567.7 228.6,565.4 233.3,568.3 237.7,564.3 242.6,565.1 254.2,562.6 257.9,570.7 257.2,573.2 260.0,576.6 257.8,579.0 257.8,582.6 266.3,579.9 269.3,582.6 270.4,587.4 277.9,590.5 281.6,586.4 282.5,579.7 274.0,572.4 275.4,564.6 265.5,553.7 266.0,549.8 268.6,549.2 266.5,547.7 266.9,544.4 260.3,545.7 256.5,541.5 257.3,531.1 261.9,525.7 260.5,522.1 265.0,515.6 268.2,513.7 274.0,514.3 281.7,508.4 288.3,507.5 290.9,500.8 300.2,496.9 303.0,492.2 308.5,490.9 307.1,479.3 307.6,476.0 311.0,472.5 311.9,465.9 321.0,459.6 329.5,460.2 326.9,446.7 313.4,446.4 304.6,448.5 298.9,439.8 295.1,437.7 283.1,438.2 276.1,442.3 268.9,442.5 264.7,438.7 258.5,440.0Z"/>
+          <path class="m hu3" d="M102.0,484.4 100.5,483.9 95.1,494.9 96.4,498.2 93.7,503.2 89.1,507.6 86.4,504.1 79.8,507.9 81.0,510.8 76.9,514.3 80.2,521.4 84.8,522.1 88.4,525.8 86.7,529.0 87.5,531.9 92.6,534.8 92.2,539.5 97.5,543.7 98.3,553.4 103.3,557.9 106.0,565.0 106.2,569.4 103.6,570.4 107.0,578.9 102.6,584.9 103.1,587.8 99.2,589.6 99.3,594.3 102.3,596.3 104.0,601.5 102.9,604.5 90.9,614.7 92.9,619.7 90.8,623.6 92.3,631.1 100.5,631.5 108.6,623.0 114.9,622.0 120.3,608.0 122.9,607.5 124.4,604.3 127.8,603.1 130.3,604.9 132.4,603.0 144.1,601.4 156.9,593.2 160.0,595.6 159.9,593.0 164.3,591.1 166.2,592.2 164.3,595.3 172.7,596.1 172.6,599.4 179.5,605.8 198.4,599.5 197.8,595.4 201.1,592.8 205.1,594.7 208.9,586.4 214.9,585.0 215.4,583.1 228.2,589.9 230.5,587.6 239.5,585.0 233.4,574.5 234.5,572.0 232.0,566.1 228.6,565.4 225.1,568.1 221.4,563.8 216.5,561.8 212.2,563.1 212.6,560.2 215.4,558.8 214.0,555.1 216.1,550.3 211.1,542.0 213.0,539.6 208.1,542.3 207.4,536.2 205.1,537.0 207.3,544.6 203.8,545.1 203.5,546.9 201.3,545.3 197.8,547.3 188.0,546.7 179.3,541.0 175.6,542.2 175.2,545.4 171.2,546.7 171.0,548.9 166.3,549.9 165.3,552.2 167.6,558.9 160.6,553.3 143.1,549.0 134.9,543.1 132.2,544.2 126.0,541.6 120.7,543.0 113.9,540.0 110.2,528.5 111.5,525.8 108.7,520.4 108.9,516.3 111.8,513.5 111.6,507.8 107.0,497.7 110.3,491.3 103.4,488.1 102.0,484.4Z"/>
+          <path class="m hd3" d="M426.7,218.1 427.7,211.5 420.7,204.6 418.4,197.7 420.5,188.7 431.9,178.4 432.2,179.9 436.7,179.6 439.1,175.6 449.0,177.6 450.4,167.9 458.5,170.3 460.8,168.3 466.0,169.7 469.4,167.9 470.9,164.1 462.2,152.0 460.0,152.0 454.3,147.0 444.0,145.0 440.6,141.5 440.3,139.2 442.8,141.4 443.3,138.2 444.8,138.2 442.2,136.0 445.4,129.4 447.3,130.9 446.8,129.1 449.9,126.5 455.2,126.7 448.7,102.2 441.8,91.6 438.7,90.5 438.7,92.5 435.4,93.4 433.8,99.4 429.4,100.4 430.2,102.4 419.0,101.0 415.4,109.3 416.3,111.6 414.0,113.9 416.3,116.1 396.8,117.6 400.4,127.9 385.5,130.1 375.6,128.3 374.7,126.1 368.5,125.3 362.4,120.9 358.2,123.1 350.1,120.6 343.5,123.6 338.9,120.6 337.1,126.8 333.7,126.6 331.9,132.2 327.9,133.8 329.2,138.4 324.5,142.1 326.4,147.0 323.5,151.1 322.1,160.8 314.8,168.6 318.2,180.9 325.0,183.9 326.0,191.3 329.7,193.4 330.3,195.8 336.8,194.1 340.4,197.6 340.4,206.2 342.4,210.2 353.9,212.1 356.7,210.9 361.1,213.5 367.6,221.5 372.8,219.5 376.8,220.1 381.1,224.3 384.7,223.8 386.5,228.0 390.0,229.5 402.3,224.6 407.4,229.1 409.9,226.4 414.0,228.6 416.1,225.7 420.0,225.5 420.1,222.3 426.7,218.1Z"/>
+          <path class="m hd1" d="M326.9,446.7 329.5,460.2 321.0,459.6 311.9,465.9 311.0,472.5 307.6,476.0 307.1,479.3 308.5,490.9 303.0,492.2 300.2,496.9 290.9,500.8 288.3,507.5 281.7,508.4 274.0,514.3 268.2,513.7 265.0,515.6 260.5,522.1 261.9,525.7 259.1,527.8 256.7,534.9 256.5,541.5 259.5,545.1 266.9,544.4 266.5,547.7 268.6,549.2 266.0,549.8 265.5,553.7 275.4,564.6 274.0,572.4 282.5,579.7 281.6,586.4 277.9,590.5 287.4,597.2 286.9,602.1 296.3,618.0 294.5,619.1 308.3,623.4 310.2,619.2 314.8,619.7 319.0,615.6 323.3,615.0 322.0,612.4 324.4,606.3 322.8,603.1 329.7,600.5 332.0,603.3 338.3,596.6 346.3,598.8 354.2,590.8 357.8,590.5 366.1,598.7 369.5,594.7 378.6,597.0 381.3,594.5 390.0,598.9 391.4,594.9 395.2,594.2 397.8,590.7 404.5,587.5 405.2,584.4 399.0,573.7 403.7,564.4 393.0,562.8 390.9,561.0 393.0,557.4 390.6,552.3 390.9,546.5 388.5,545.0 389.0,535.8 391.5,534.0 391.1,527.5 394.8,523.9 393.1,522.6 394.3,520.7 400.0,519.8 402.5,517.1 408.5,519.7 417.5,519.3 422.7,514.8 421.0,512.1 413.1,509.8 413.2,500.8 402.2,502.2 398.5,504.3 390.3,496.0 387.3,498.3 381.9,496.5 379.0,490.8 371.7,484.1 372.2,480.3 367.4,480.4 365.8,475.7 350.3,462.5 341.7,463.5 331.2,457.4 328.5,447.2 326.9,446.7Z"/>
+          <path class="m hd2" d="M317.2,667.2 308.5,662.9 299.1,664.5 296.1,659.8 297.5,655.7 296.3,650.7 291.3,648.3 290.2,644.8 291.7,641.3 288.2,638.0 285.7,643.1 277.6,645.1 277.1,653.0 271.7,649.2 266.7,652.5 257.5,652.5 258.9,661.0 257.8,666.9 261.9,676.1 255.4,675.7 247.4,671.7 241.8,677.2 239.4,676.5 238.2,681.8 235.5,682.1 234.3,685.5 226.2,687.9 222.3,691.1 221.9,696.7 218.9,697.4 220.9,700.8 213.6,703.2 211.1,707.4 216.5,716.2 213.3,722.8 205.5,724.0 202.5,727.9 200.3,725.9 196.9,727.0 195.6,730.2 192.4,731.8 193.6,735.9 185.9,740.6 187.0,734.2 185.8,731.3 183.2,733.3 180.5,731.6 172.1,735.2 169.2,733.6 168.2,735.9 166.1,733.0 155.9,731.8 151.0,729.3 147.4,723.4 140.6,721.8 138.9,717.8 129.3,717.9 119.7,720.7 116.6,719.4 113.7,712.6 114.4,709.0 106.0,692.2 98.8,695.5 94.8,693.8 93.8,697.2 89.6,699.0 86.4,706.0 82.2,705.0 74.1,709.3 67.8,708.9 65.0,706.7 62.7,712.2 57.4,716.1 58.7,718.8 57.4,723.2 61.3,730.5 60.8,736.5 68.4,733.6 79.6,733.6 101.0,751.1 111.7,751.3 113.9,756.7 116.1,757.6 117.0,754.5 119.5,754.7 120.6,757.2 124.0,757.3 125.4,759.7 130.7,761.8 134.2,767.0 134.1,770.3 139.2,774.2 139.6,776.5 141.2,776.9 143.7,773.9 150.0,773.7 152.7,771.1 153.4,773.7 156.0,772.5 157.1,775.2 161.2,775.9 164.3,772.6 172.8,774.5 179.7,770.4 185.2,775.3 191.1,774.0 196.9,775.4 199.4,779.4 199.6,785.7 191.6,795.0 184.0,794.8 183.9,801.6 191.1,800.5 191.0,804.8 198.0,807.1 197.2,818.3 208.1,823.6 212.3,820.3 217.8,824.0 221.7,827.6 222.1,833.7 225.3,837.7 231.5,838.1 233.1,836.0 230.2,835.7 232.5,834.0 240.6,831.7 241.1,824.2 246.4,814.3 249.1,816.4 251.1,814.0 258.3,816.0 259.1,803.7 262.9,801.6 269.5,809.5 276.4,806.8 283.2,809.2 286.5,814.7 291.5,812.9 293.1,817.9 299.4,819.5 297.5,828.3 299.3,828.1 302.4,826.4 301.8,822.7 308.6,819.8 305.9,816.9 307.3,810.0 304.8,807.7 314.1,807.6 315.8,805.5 313.6,803.8 312.4,794.8 318.4,785.8 313.4,782.6 312.9,776.0 318.4,771.6 318.5,767.6 327.0,761.1 328.0,758.2 325.7,747.3 328.8,737.8 323.3,724.3 317.9,720.7 320.3,717.6 319.1,714.0 321.3,710.6 316.2,697.8 318.7,692.1 323.5,689.1 324.6,679.5 317.2,670.3 317.2,667.2Z"/>
+          <path class="m hd2" d="M377.8,662.0 367.2,667.4 364.5,667.4 360.7,662.5 353.0,662.3 350.9,668.5 347.5,669.3 342.7,665.5 340.3,670.2 336.7,662.5 334.3,661.2 328.7,663.1 322.1,656.0 318.6,655.8 319.1,663.6 317.2,670.3 324.6,679.5 323.5,689.1 316.4,695.4 316.7,701.4 321.3,710.6 319.1,714.0 320.3,717.6 317.9,720.7 324.9,726.8 327.2,717.5 334.2,714.9 337.7,715.5 339.6,720.4 344.8,718.5 356.0,718.2 358.8,722.4 370.1,723.4 379.1,730.6 380.7,728.9 377.5,723.2 379.1,721.3 376.5,719.2 378.7,718.6 378.4,715.1 383.2,712.9 390.2,715.1 394.3,713.8 399.0,717.9 393.5,721.6 393.6,727.4 401.2,733.2 402.6,739.6 401.4,741.6 403.9,741.6 404.4,744.5 407.4,745.8 407.1,742.8 410.9,742.1 410.0,740.0 416.0,739.1 414.0,733.9 410.0,731.8 406.2,733.4 404.0,730.4 409.1,723.7 411.8,725.0 401.4,707.1 397.1,688.6 399.5,684.4 394.3,683.5 389.7,689.2 387.5,689.1 379.0,675.7 379.7,671.1 376.7,667.7 377.8,662.0Z"/>
+          <path class="m hd2" d="M275.6,73.5 274.1,69.2 269.3,66.5 270.2,59.5 262.5,53.5 260.5,56.3 254.2,58.0 253.8,63.6 249.0,66.9 242.7,64.7 241.8,68.3 237.4,68.8 229.2,75.1 226.4,81.2 218.6,84.8 209.0,83.8 202.4,87.9 196.5,88.3 195.0,91.1 182.1,98.1 186.0,107.4 183.7,109.9 173.4,111.4 167.3,118.3 160.5,119.3 155.0,124.0 156.7,145.7 154.7,152.4 158.1,157.4 164.8,161.0 168.1,165.6 184.5,167.4 185.5,174.0 190.6,178.0 192.7,187.1 199.6,187.4 203.7,190.5 206.1,189.2 206.1,182.5 212.6,177.5 215.9,170.9 213.1,155.0 217.0,147.1 216.3,141.3 222.3,138.9 225.3,133.7 228.8,136.8 229.4,134.4 234.3,132.2 236.3,127.8 241.7,126.0 245.3,112.1 248.3,115.8 255.0,112.0 256.7,116.1 265.7,118.3 269.2,122.3 273.1,122.5 276.1,125.2 279.5,122.3 288.5,120.1 287.3,109.3 285.2,107.0 280.4,89.1 277.2,88.5 277.6,80.4 275.6,73.5Z"/>
+          <path class="m hn" d="M203.0,268.7 197.6,260.7 192.8,259.1 194.3,253.5 200.8,248.6 193.1,236.4 193.6,232.9 191.5,229.0 192.6,225.8 190.6,221.3 192.5,213.9 200.6,208.5 200.9,199.1 205.1,192.2 199.6,187.4 192.7,187.1 190.6,178.0 185.5,174.0 184.5,167.4 168.1,165.6 164.8,161.0 158.1,157.4 154.7,152.4 156.7,145.7 155.0,134.4 156.8,133.3 154.7,126.4 149.8,128.3 141.8,125.9 137.6,127.4 136.1,124.4 133.3,124.0 132.8,118.6 128.3,113.8 124.4,114.5 122.7,117.4 123.1,123.8 109.9,126.1 103.9,136.6 105.0,140.6 92.7,150.6 96.3,156.4 101.7,157.4 95.5,169.5 98.2,174.3 97.2,177.5 100.7,178.4 98.6,187.7 94.2,192.4 90.7,192.7 87.2,197.4 91.3,212.2 89.4,218.1 91.4,225.8 88.8,229.5 89.5,236.4 87.5,245.4 88.5,253.5 91.9,256.1 90.1,264.1 91.8,266.7 91.0,270.4 95.9,276.1 95.5,281.3 100.2,289.7 99.6,294.1 107.6,307.5 114.5,307.3 116.9,309.7 122.5,310.7 128.5,305.8 132.7,305.0 136.9,309.0 145.2,309.0 145.5,304.6 157.4,299.7 166.3,297.1 167.2,299.2 174.9,299.8 177.1,293.6 188.2,289.7 194.7,290.2 200.9,282.2 205.7,279.4 207.8,280.2 203.0,268.7Z"/>
+          <path class="m hd1" d="M233.3,568.3 233.4,574.5 239.5,585.0 230.5,587.6 228.2,589.9 215.4,583.1 214.9,585.0 208.9,586.4 205.1,594.7 201.1,592.8 197.8,595.4 198.4,599.5 183.6,604.6 184.2,606.5 190.7,607.6 193.2,610.0 191.8,620.1 193.5,622.0 196.7,621.8 198.1,624.3 185.2,628.2 177.8,637.3 161.0,645.4 156.5,652.4 152.4,653.6 148.0,651.1 143.3,651.6 114.9,634.4 108.1,633.5 104.3,628.5 98.0,632.0 90.3,631.0 83.0,636.6 79.8,633.2 80.7,632.0 73.9,630.1 69.2,631.0 64.5,636.4 60.9,635.3 55.4,646.9 51.6,649.6 52.4,651.9 59.4,656.3 54.2,659.3 54.2,662.1 56.9,663.7 53.1,674.7 60.2,678.3 62.7,676.6 71.5,678.6 70.7,687.3 74.3,688.3 68.2,696.1 68.6,702.4 65.0,706.7 67.8,708.9 74.1,709.3 82.2,705.0 86.4,706.0 89.6,699.0 93.8,697.2 94.8,693.8 98.8,695.5 106.0,692.2 114.4,709.0 115.4,718.5 119.7,720.7 131.3,717.6 136.6,718.8 137.4,717.4 140.6,721.8 147.4,723.4 161.8,715.5 166.5,716.5 177.2,714.8 179.0,712.8 186.2,713.4 186.5,708.0 184.2,707.1 183.7,702.4 189.5,709.3 192.6,709.9 196.4,706.0 204.9,710.2 212.6,706.5 213.6,703.2 220.9,700.8 218.9,697.4 221.9,696.7 222.3,691.1 226.2,687.9 234.3,685.5 235.5,682.1 238.2,681.8 239.1,676.9 241.8,677.2 245.2,672.4 261.9,676.1 257.8,666.9 258.9,661.0 257.5,652.5 266.7,652.5 271.7,649.2 277.1,653.0 277.6,645.1 286.5,642.5 289.3,634.7 288.1,630.9 289.9,628.4 283.9,624.9 296.3,618.0 286.9,602.1 286.1,595.7 276.4,589.3 271.9,588.7 266.3,579.9 257.8,582.6 257.8,579.0 260.0,576.6 257.2,573.2 257.9,570.7 254.2,562.6 242.6,565.1 237.7,564.3 233.3,568.3Z"/>
+          <path class="m hu4" d="M181.7,291.7 177.1,293.6 174.9,299.8 167.2,299.2 166.3,297.1 145.5,304.6 145.6,312.3 148.6,317.3 146.4,325.6 146.3,341.7 153.0,346.9 152.7,354.5 150.2,359.4 150.9,369.5 153.8,375.8 158.6,375.6 159.5,376.6 156.1,377.4 162.9,383.1 176.1,376.3 174.2,373.4 175.1,367.8 170.4,365.3 171.1,364.0 175.1,367.1 181.8,367.1 184.2,357.7 190.8,354.4 188.3,353.2 192.9,345.5 199.6,343.7 201.0,346.4 206.7,345.0 207.6,339.8 205.4,331.7 206.8,329.6 204.7,328.4 205.4,326.1 200.1,326.2 202.4,324.4 202.9,319.8 200.4,317.2 194.9,318.0 192.4,309.3 186.5,309.4 185.8,300.8 181.7,291.7Z"/>
+          <path class="m hd1" d="M156.1,377.4 159.5,376.6 153.8,375.8 150.9,369.5 150.2,359.4 152.7,354.5 153.0,346.9 146.3,341.7 146.4,325.6 148.6,317.3 145.2,309.0 136.9,309.0 132.7,305.0 128.5,305.8 122.5,310.7 116.9,309.7 114.5,307.3 107.6,307.5 99.6,294.1 90.3,298.2 87.1,294.5 82.7,293.7 83.3,290.8 80.4,288.4 75.8,291.8 70.4,290.5 64.9,295.5 64.2,299.6 65.9,301.7 64.6,302.7 66.6,306.2 64.3,314.9 65.7,318.7 71.9,322.6 74.5,321.2 79.0,322.8 79.8,325.1 86.1,327.6 88.6,333.2 72.6,350.9 72.0,356.7 61.2,361.6 64.7,364.2 68.5,373.6 74.3,374.4 74.8,380.4 79.0,384.1 77.5,387.9 78.9,402.3 73.4,410.8 72.5,420.4 68.9,425.1 73.1,431.0 84.5,429.4 91.6,435.5 92.8,438.0 91.0,440.4 99.2,455.9 96.4,460.5 100.4,466.0 105.0,458.7 108.0,459.0 115.3,453.9 125.1,459.2 129.7,459.1 134.7,452.5 131.5,449.8 130.8,443.6 134.1,436.3 138.6,436.0 142.4,439.2 145.1,437.9 150.1,440.3 159.5,436.4 160.5,430.7 167.3,432.7 168.1,427.3 162.7,419.1 166.1,415.9 161.6,411.8 161.5,409.0 165.5,406.2 162.5,404.1 163.6,400.4 159.0,396.6 159.7,399.9 152.0,403.0 148.2,396.5 143.4,394.5 151.9,387.0 149.7,386.2 150.1,382.0 156.1,377.4Z"/>
+          <path class="m na" d="M325.2,290.0 326.4,288.5 324.4,283.6 327.3,279.7 332.2,280.1 337.1,276.5 349.6,280.3 352.8,277.5 354.9,274.1 353.1,267.9 359.7,264.0 362.0,256.6 364.4,254.6 362.1,247.2 356.2,234.9 350.5,228.8 349.0,222.4 342.3,216.9 341.4,213.9 343.2,210.9 340.4,206.2 340.4,197.6 336.8,194.1 330.3,195.8 329.7,193.4 326.0,191.3 325.0,183.9 318.8,182.1 317.0,177.0 308.9,183.6 304.4,183.0 303.9,180.9 299.4,181.9 296.1,173.5 288.2,167.8 292.8,160.4 281.1,160.1 277.3,164.2 272.3,163.5 267.4,168.2 268.4,171.4 273.7,171.0 270.1,179.5 271.6,187.7 280.6,200.6 273.3,203.5 271.7,206.6 267.6,205.0 261.3,208.2 252.8,204.6 252.6,209.4 256.2,213.7 251.9,218.4 256.3,222.3 255.0,224.7 258.7,228.3 259.0,238.7 270.2,244.5 270.6,246.4 285.1,247.6 286.6,251.8 284.1,260.4 288.2,264.5 287.8,267.2 295.0,274.6 292.8,280.0 293.8,283.0 296.3,283.7 294.8,286.6 301.3,287.8 303.5,290.2 312.5,290.0 319.8,294.1 323.3,293.6 325.2,290.0Z"/>
+          <path class="m hd4" d="M306.6,290.7 294.8,286.6 296.3,283.7 293.8,283.0 292.8,280.0 295.0,274.6 287.8,267.2 288.2,264.5 284.1,260.4 286.6,251.8 285.1,247.6 270.6,246.4 270.2,244.5 259.0,238.7 258.7,228.3 255.0,224.7 256.3,222.3 248.2,213.2 238.8,213.2 235.6,207.3 229.8,204.6 215.4,204.2 206.8,195.5 203.3,195.3 200.9,199.1 200.6,208.5 192.5,213.9 190.6,221.3 192.6,225.8 191.5,229.0 193.6,232.9 193.1,236.4 200.8,248.6 194.3,253.5 193.1,259.7 196.9,260.1 203.0,268.7 206.3,267.1 215.1,269.3 217.7,278.6 223.4,278.1 226.2,281.0 230.0,278.6 231.8,281.1 234.6,280.1 236.3,281.7 236.4,279.9 244.6,280.1 245.6,285.0 247.5,285.0 248.4,297.3 254.9,301.5 251.8,304.4 252.2,310.1 257.9,307.6 262.8,313.5 265.8,313.0 269.8,306.3 271.6,305.9 272.4,307.7 278.2,306.7 280.7,304.3 289.7,307.2 298.5,304.1 302.5,306.8 305.9,302.7 306.6,290.7Z"/>
+          <path class="m hu3" d="M218.4,427.9 217.8,431.1 209.7,436.8 207.8,433.6 207.2,436.7 201.5,434.0 195.2,437.3 199.4,437.4 199.3,438.7 193.5,440.1 195.3,438.5 190.7,436.3 191.5,433.1 188.7,432.4 187.5,436.0 182.4,436.4 179.7,428.9 175.1,428.7 170.9,425.2 168.1,427.3 167.3,432.7 160.5,430.7 159.5,436.4 156.1,438.6 148.6,440.4 145.1,437.9 142.4,439.2 138.6,436.0 134.1,436.3 130.8,443.6 131.5,449.8 137.1,454.4 140.5,453.8 141.2,455.9 147.3,456.9 151.3,462.2 165.6,461.4 170.4,464.0 173.8,460.7 175.4,461.3 174.2,462.7 176.0,468.1 180.2,467.7 184.7,471.4 195.6,469.5 208.1,470.3 207.8,472.3 218.1,475.3 223.8,479.9 231.1,481.8 241.7,479.5 243.5,482.8 248.4,482.9 252.1,477.5 252.0,473.1 255.0,470.4 251.0,465.7 253.0,459.1 251.3,451.6 253.3,446.6 255.9,445.8 254.2,443.1 259.8,437.6 258.6,433.2 256.0,432.0 250.7,422.9 248.5,424.8 249.2,430.5 245.5,435.5 231.1,423.8 219.8,425.6 218.4,427.9Z"/>
+          <path class="m hu2" d="M165.5,406.2 161.5,409.0 161.6,411.8 166.1,415.9 162.7,419.1 167.0,426.7 169.6,427.5 171.9,425.2 175.1,428.7 179.7,428.9 181.4,436.0 187.5,436.0 188.7,432.4 190.6,432.5 191.9,435.2 190.7,436.3 194.8,437.1 193.5,440.1 197.3,439.7 199.4,437.4 195.2,437.3 199.1,434.5 202.6,434.1 207.2,436.7 207.8,433.6 209.7,436.8 217.8,431.1 217.0,421.1 212.3,416.9 211.4,411.5 201.4,410.1 199.5,406.8 195.7,405.6 194.3,402.1 191.1,402.7 182.7,410.1 170.3,410.0 165.5,406.2Z"/>
+          <path class="m na" d="M101.5,466.3 96.5,461.0 99.2,455.9 91.0,440.4 92.8,438.0 91.6,435.5 85.4,429.6 73.1,431.0 69.3,425.3 64.1,424.6 63.3,431.3 57.3,432.4 53.6,440.7 44.7,443.0 43.6,447.8 48.1,452.2 48.8,457.4 47.6,463.7 42.6,465.9 41.9,472.9 38.5,475.2 42.5,484.2 29.5,491.8 26.7,495.4 24.8,499.7 28.0,505.1 27.9,511.2 26.4,514.2 17.9,516.3 19.9,521.3 16.0,527.6 20.6,530.7 25.6,531.2 24.3,538.4 30.8,543.3 29.1,548.5 34.6,550.4 36.5,554.9 36.8,557.0 32.9,557.7 31.2,561.9 32.4,566.4 31.0,571.6 34.8,570.5 37.4,573.4 39.8,573.1 40.0,584.6 50.5,590.0 52.5,589.4 54.6,593.1 59.0,594.4 62.1,599.6 66.4,601.1 66.0,606.8 59.6,608.4 56.9,613.3 58.5,617.5 57.5,620.8 66.3,625.2 69.6,624.5 73.5,630.1 80.7,632.0 79.8,633.2 83.0,636.6 92.0,630.6 90.8,623.6 92.9,619.7 90.9,614.7 103.1,604.3 104.1,599.6 99.3,594.3 99.2,589.6 103.1,587.8 102.6,584.9 107.0,578.9 103.6,570.4 106.2,569.4 105.8,564.0 103.3,557.9 98.3,553.4 97.5,543.7 92.2,539.5 92.6,534.8 87.5,531.9 86.7,529.0 88.4,525.8 84.8,522.1 80.2,521.4 76.9,514.3 81.0,510.8 79.8,507.9 86.4,504.1 89.1,507.6 96.1,499.0 95.1,494.9 100.5,483.9 102.0,484.4 99.9,474.4 103.7,470.1 101.5,466.3Z"/>
+          <path class="m hu1" d="M104.3,628.5 108.1,633.5 114.9,634.4 138.8,649.4 152.4,653.6 156.5,652.4 161.0,645.4 177.8,637.3 185.2,628.2 198.1,624.3 196.7,621.8 193.5,622.0 191.8,620.1 193.5,611.1 192.1,608.5 176.8,604.5 172.6,599.4 173.6,596.8 164.3,595.3 166.2,592.2 164.3,591.1 159.9,593.0 160.0,595.6 156.9,593.2 144.1,601.4 132.4,603.0 130.3,604.9 127.8,603.1 124.4,604.3 122.9,607.5 120.3,608.0 115.2,621.7 108.6,623.0 104.3,628.5Z"/>
+          <path class="m hd1" d="M211.1,707.4 204.9,710.2 196.4,706.0 192.6,709.9 189.5,709.3 183.7,702.4 184.2,707.1 186.5,708.0 186.2,713.4 179.0,712.8 177.2,714.8 166.5,716.5 161.8,715.5 147.4,723.4 151.0,729.3 155.9,731.8 166.1,733.0 168.2,735.9 169.2,733.6 172.1,735.2 180.5,731.6 183.2,733.3 185.8,731.3 187.0,734.2 185.9,740.6 193.6,735.9 192.4,731.8 195.6,730.2 196.9,727.0 200.3,725.9 202.5,727.9 205.5,724.0 213.3,722.8 216.5,716.2 211.1,707.4Z"/>
+          <path class="m na" d="M404.5,587.5 397.8,590.7 395.2,594.2 391.4,594.9 390.0,598.9 381.3,594.5 378.6,597.0 369.5,594.7 366.1,598.7 361.2,595.3 359.8,591.6 354.2,590.8 346.3,598.8 339.3,596.4 332.0,603.3 329.7,600.5 322.8,603.1 324.4,606.3 322.0,612.4 323.3,615.0 319.0,615.6 314.8,619.7 310.2,619.2 309.1,623.5 296.4,618.9 285.3,623.7 283.9,625.7 289.9,628.4 288.1,630.9 289.5,633.0 287.9,637.3 291.7,641.3 290.2,644.8 291.3,648.3 296.3,650.7 297.5,655.7 296.1,659.8 298.2,663.4 308.5,662.9 317.2,667.2 319.1,663.6 318.6,655.8 321.1,655.3 328.7,663.1 334.3,661.2 336.7,662.5 340.3,670.2 342.7,665.5 347.5,669.3 350.9,668.5 353.0,662.3 360.7,662.5 364.5,667.4 367.2,667.4 377.8,662.0 374.7,660.8 374.5,658.0 376.8,651.7 379.7,649.6 380.6,641.7 384.9,637.8 383.1,633.6 386.4,630.4 391.9,632.2 397.4,631.1 416.0,618.1 410.9,610.9 405.9,610.2 409.7,603.6 407.6,598.5 407.9,588.6 404.5,587.5Z"/>
+          <path class="m hd3" d="M413.2,500.8 413.1,509.8 421.0,512.1 422.7,514.8 420.9,517.7 423.0,527.4 429.6,529.3 433.5,528.1 439.2,533.0 439.0,537.3 446.7,536.0 453.5,539.3 458.0,538.9 461.9,543.9 464.6,543.7 473.8,550.2 479.6,547.5 485.6,549.4 485.8,544.3 494.4,548.1 501.2,544.4 501.0,541.4 504.0,538.6 503.9,533.5 497.9,537.4 494.0,531.0 499.6,523.4 492.5,522.2 491.6,520.3 488.3,522.5 477.2,523.2 472.0,515.3 467.1,513.4 465.4,506.1 458.7,498.5 457.7,494.4 449.1,491.3 448.0,485.3 442.0,475.3 437.5,472.6 436.0,467.9 429.8,466.2 427.3,462.4 423.4,460.7 420.4,462.3 419.0,469.6 409.9,472.3 406.9,478.9 406.3,485.1 413.2,500.8Z"/>
+          <path class="m na" d="M362.4,120.9 362.0,117.4 372.3,115.3 372.9,109.9 372.5,103.3 363.4,99.9 361.5,96.9 364.5,91.7 359.9,88.5 362.2,83.1 357.3,79.5 358.4,77.2 362.1,76.3 362.7,68.7 368.1,67.1 368.7,63.3 371.7,61.5 364.4,59.0 361.3,52.9 344.4,65.7 342.8,63.7 337.8,63.5 333.7,58.2 330.8,58.6 323.8,51.8 318.4,51.2 314.0,53.3 309.3,51.8 306.5,53.0 304.0,58.7 301.0,57.9 296.4,60.9 292.9,56.0 287.1,68.0 285.1,69.8 283.8,67.7 275.6,73.5 277.6,80.4 277.2,88.5 280.4,89.1 284.0,102.7 295.3,97.9 301.1,98.0 302.3,100.7 307.7,100.0 308.5,98.4 310.3,106.5 312.6,105.7 315.5,110.5 316.3,116.7 333.7,126.6 337.1,126.8 339.5,120.1 343.5,123.6 350.1,120.6 358.2,123.1 362.4,120.9Z"/>
+          <path class="m hd2" d="M447.3,227.3 455.8,223.4 458.6,215.1 457.4,213.7 463.1,206.6 455.0,197.3 453.6,193.2 452.6,181.8 458.5,170.3 454.3,167.9 450.4,167.9 449.0,177.6 439.1,175.6 435.6,180.3 432.2,179.9 431.9,178.4 420.5,188.7 418.0,194.6 420.7,204.6 427.7,211.5 426.2,216.8 427.9,221.3 447.3,227.3Z"/>
+          <path class="m na" d="M333.7,126.6 316.3,116.7 315.5,110.5 312.6,105.7 310.3,106.5 308.5,98.4 307.7,100.0 302.3,100.7 301.1,98.0 295.3,97.9 284.0,102.7 287.3,109.3 288.7,124.7 290.8,128.0 287.7,139.8 290.2,149.0 294.5,156.0 288.2,167.8 296.1,173.5 299.4,181.9 303.9,180.9 304.4,183.0 308.9,183.6 317.0,177.0 314.8,168.6 322.1,160.8 323.5,151.1 326.4,147.0 324.5,142.1 328.5,140.2 327.9,133.8 331.9,132.2 333.7,126.6Z"/>
+          <path class="m na" d="M440.5,90.6 437.4,81.7 433.4,78.7 432.0,66.7 425.3,60.9 426.0,55.8 416.7,46.3 413.4,41.1 411.0,31.5 407.2,29.2 406.0,25.0 399.0,16.0 388.7,26.5 379.9,30.5 374.2,30.5 372.9,32.8 363.4,36.9 361.3,41.0 363.3,49.6 361.5,53.9 364.4,59.0 371.7,61.5 368.7,63.3 368.1,67.1 362.7,68.7 362.1,76.3 358.4,77.2 357.3,79.5 362.2,83.1 359.9,88.5 364.5,91.7 361.5,96.9 363.4,99.9 372.5,103.3 372.9,109.9 372.3,115.3 362.0,117.4 362.9,121.5 368.5,125.3 374.7,126.1 375.6,128.3 385.5,130.1 400.4,127.9 396.8,117.6 416.3,116.1 414.0,113.9 416.3,111.6 415.4,109.3 419.0,101.0 430.2,102.4 429.4,100.4 433.8,99.4 435.4,93.4 440.5,90.6Z"/>
+          <path class="m hd4" d="M203.7,190.5 205.2,192.9 204.1,194.4 214.6,203.7 229.8,204.6 235.6,207.3 238.8,213.2 248.2,213.2 251.9,218.4 256.2,213.7 252.6,209.4 252.8,204.6 261.3,208.2 267.6,205.0 271.7,206.6 273.3,203.5 280.6,200.6 271.6,187.7 270.1,179.5 273.7,171.0 268.4,171.4 267.4,168.2 272.3,163.5 277.3,164.2 281.1,160.1 292.8,160.4 294.0,158.4 293.8,153.2 290.2,149.0 287.7,139.8 290.8,130.2 288.5,120.1 279.5,122.3 276.1,125.2 273.1,122.5 269.2,122.3 265.7,118.3 256.7,116.1 255.0,112.0 248.3,115.8 245.3,112.1 241.7,126.0 236.3,127.8 234.3,132.2 229.4,134.4 228.8,136.8 225.3,133.7 222.3,138.9 216.3,141.3 217.0,147.1 213.1,155.0 215.9,170.9 212.6,177.5 206.1,182.5 206.1,189.2 203.7,190.5Z"/>
+        </g>
+        <!-- 名前ラベル ＋ 値 (centroid based) -->
+        <g>
+          <text class="lbl" x="242" y="357" text-anchor="middle" fill="#1F2937">盛岡市</text>
+          <text class="val" x="242" y="370" text-anchor="middle" fill="#1F2937">+1.7</text>
+          <text class="lbl" x="407" y="411" text-anchor="middle" fill="#1F2937">宮古市</text>
+          <text class="val" x="407" y="424" text-anchor="middle" fill="#1F2937">-1.9</text>
+          <text class="lbl" x="452" y="577" text-anchor="middle" fill="#1F2937">釜石市</text>
+          <text class="val" x="452" y="590" text-anchor="middle" fill="#1F2937">-1.1</text>
+          <text class="lbl" x="478" y="488" text-anchor="middle" fill="#1F2937">山田町</text>
+          <text class="val" x="478" y="500" text-anchor="middle" fill="#1F2937">-4.1</text>
+          <text class="lbl" x="406" y="298" text-anchor="middle" fill="#1F2937">岩泉町</text>
+          <text class="val" x="406" y="311" text-anchor="middle" fill="#1F2937">-1.9</text>
+          <text class="lbl" x="431" y="673" text-anchor="middle" fill="#1F2937">大船渡市</text>
+          <text class="val" x="431" y="686" text-anchor="middle" fill="#1F2937">-1.3</text>
+          <text class="lbl" x="467" y="270" text-anchor="middle" fill="#1F2937">田野畑村</text>
+          <text class="lbl" x="469" y="229" text-anchor="middle" fill="#1F2937">普代村</text>
+          <text class="lbl" x="218" y="513" text-anchor="middle" fill="#1F2937">花巻市</text>
+          <text class="val" x="218" y="525" text-anchor="middle" fill="#1F2937">+0.4</text>
+          <text class="lbl" x="158" y="560" text-anchor="middle" fill="#1F2937">北上市</text>
+          <text class="val" x="158" y="573" text-anchor="middle" fill="#1F2937">+2.3</text>
+          <text class="lbl" x="393" y="160" text-anchor="middle" fill="#1F2937">久慈市</text>
+          <text class="val" x="393" y="173" text-anchor="middle" fill="#1F2937">-2.8</text>
+          <text class="lbl" x="340" y="535" text-anchor="middle" fill="#1F2937">遠野市</text>
+          <text class="val" x="340" y="547" text-anchor="middle" fill="#1F2937">-0.2</text>
+          <text class="lbl" x="193" y="745" text-anchor="middle" fill="#1F2937">一関市</text>
+          <text class="val" x="193" y="758" text-anchor="middle" fill="#1F2937">-1.5</text>
+          <text class="lbl" x="366" y="703" text-anchor="middle" fill="#1F2937">陸前高田市</text>
+          <text class="val" x="366" y="716" text-anchor="middle" fill="#1F2937">-1.2</text>
+          <text class="lbl" x="222" y="124" text-anchor="middle" fill="#1F2937">二戸市</text>
+          <text class="val" x="222" y="137" text-anchor="middle" fill="#1F2937">-1.0</text>
+          <text class="lbl" x="148" y="216" text-anchor="middle" fill="#1F2937">八幡平市</text>
+          <text class="val" x="148" y="228" text-anchor="middle" fill="#1F2937">±0.0</text>
+          <text class="lbl" x="174" y="643" text-anchor="middle" fill="#1F2937">奥州市</text>
+          <text class="val" x="174" y="655" text-anchor="middle" fill="#1F2937">-0.5</text>
+          <text class="lbl" x="166" y="332" text-anchor="middle" fill="#1F2937">滝沢市</text>
+          <text class="val" x="166" y="346" text-anchor="middle" fill="#1F2937">+3.0</text>
+          <text class="lbl" x="115" y="378" text-anchor="middle" fill="#1F2937">雫石町</text>
+          <text class="val" x="115" y="390" text-anchor="middle" fill="#1F2937">-0.7</text>
+          <text class="lbl" x="308" y="227" text-anchor="middle" fill="#1F2937">葛巻町</text>
+          <text class="lbl" x="248" y="256" text-anchor="middle" fill="#1F2937">岩手町</text>
+          <text class="val" x="248" y="269" text-anchor="middle" fill="#1F2937">-3.0</text>
+          <text class="lbl" x="200" y="455" text-anchor="middle" fill="#1F2937">紫波町</text>
+          <text class="val" x="200" y="467" text-anchor="middle" fill="#1F2937">+2.8</text>
+          <text class="lbl" x="187" y="423" text-anchor="middle" fill="#1F2937">矢巾町</text>
+          <text class="val" x="187" y="436" text-anchor="middle" fill="#1F2937">+1.5</text>
+          <text class="lbl" x="62" y="531" text-anchor="middle" fill="#1F2937">西和賀</text>
+          <text class="lbl" x="151" y="624" text-anchor="middle" fill="#1F2937">金ケ崎町</text>
+          <text class="val" x="151" y="636" text-anchor="middle" fill="#1F2937">+0.7</text>
+          <text class="lbl" x="182" y="722" text-anchor="middle" fill="#1F2937">平泉町</text>
+          <text class="val" x="182" y="734" text-anchor="middle" fill="#1F2937">-0.9</text>
+          <text class="lbl" x="350" y="630" text-anchor="middle" fill="#1F2937">住田町</text>
+          <text class="lbl" x="455" y="507" text-anchor="middle" fill="#1F2937">大槌町</text>
+          <text class="val" x="455" y="520" text-anchor="middle" fill="#1F2937">-2.8</text>
+          <text class="lbl" x="324" y="91" text-anchor="middle" fill="#1F2937">軽米町</text>
+          <text class="lbl" x="441" y="199" text-anchor="middle" fill="#1F2937">野田村</text>
+          <text class="val" x="441" y="212" text-anchor="middle" fill="#1F2937">-1.6</text>
+          <text class="lbl" x="309" y="142" text-anchor="middle" fill="#1F2937">九戸村</text>
+          <text class="lbl" x="399" y="75" text-anchor="middle" fill="#1F2937">洋野町</text>
+          <text class="lbl" x="249" y="167" text-anchor="middle" fill="#1F2937">一戸町</text>
+          <text class="val" x="249" y="180" text-anchor="middle" fill="#1F2937">-3.5</text>
+        </g>
+        <!-- annotations: leader lines for compact regions -->
+        <g stroke="#1F2937" stroke-width="0.7" fill="none">
+          <!-- 滝沢→盛岡 callout -->
+          <line x1="200" y1="345" x2="170" y2="320"/>
+        </g>
+      </svg>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:4mm; min-width:0;">
+      <div class="card-base">
+        <div class="h-r" style="margin-bottom:2mm;">凡例（住宅地・変動率）</div>
+        <div style="display:flex; flex-direction:column; gap:1.2mm; font-size:9.5px;">
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hu4" style="width:14px;height:14px;"></span><b>+3.0%以上</b><span style="color:var(--muted);margin-left:auto;">滝沢市</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hu3" style="width:14px;height:14px;"></span><b>+2.0〜+3.0%</b><span style="color:var(--muted);margin-left:auto;">紫波・北上</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hu2" style="width:14px;height:14px;"></span><b>+1.0〜+2.0%</b><span style="color:var(--muted);margin-left:auto;">盛岡・矢巾</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hu1" style="width:14px;height:14px;"></span><b>0〜+1.0%</b><span style="color:var(--muted);margin-left:auto;">花巻・金ケ崎</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hn" style="width:14px;height:14px;"></span><b>±0.0%</b><span style="color:var(--muted);margin-left:auto;">八幡平</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hd1" style="width:14px;height:14px;"></span><b>-1.0〜0%</b><span style="color:var(--muted);margin-left:auto;">遠野・奥州・雫石・平泉</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hd2" style="width:14px;height:14px;"></span><b>-2.0〜-1.0%</b><span style="color:var(--muted);margin-left:auto;">二戸・宮古ほか</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hd3" style="width:14px;height:14px;"></span><b>-3.0〜-2.0%</b><span style="color:var(--muted);margin-left:auto;">久慈・大槌</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-hd4" style="width:14px;height:14px;"></span><b>-3.0%以下</b><span style="color:var(--muted);margin-left:auto;">山田・一戸・岩手</span></div>
+          <div style="display:flex; align-items:center; gap:2mm;"><span class="sw swr-na" style="width:14px;height:14px;"></span><b>調査対象外</b><span style="color:var(--muted);margin-left:auto;">8町村</span></div>
+        </div>
+      </div>
+
+      <div class="card-base card-up">
+        <div class="h-up" style="margin-bottom:2mm;">HOT — 上昇TOP3</div>
+        <div style="font-size:11px; line-height:1.8;">
+          <div><b style="color:var(--up-d);font-size:14px;">①</b> 滝沢市 <b>+3.0%</b><br><span style="font-size:9.5px;color:var(--muted);">盛岡西郊／東北道近接</span></div>
+          <div style="margin-top:2mm;"><b style="color:var(--up-d);font-size:14px;">②</b> 紫波町 <b>+2.8%</b><br><span style="font-size:9.5px;color:var(--muted);">盛岡通勤圏／住宅需要堅調</span></div>
+          <div style="margin-top:2mm;"><b style="color:var(--up-d);font-size:14px;">③</b> 北上市 <b>+2.3%</b><br><span style="font-size:9.5px;color:var(--muted);">半導体関連の波及</span></div>
+        </div>
+      </div>
+
+      <div class="card-base card-dn">
+        <div class="h-dn" style="margin-bottom:2mm;">COLD — 下落TOP3</div>
+        <div style="font-size:11px; line-height:1.8;">
+          <div><b style="color:var(--dn-d);font-size:14px;">①</b> 山田町 <b>-4.1%</b><br><span style="font-size:9.5px;color:var(--muted);">沿岸／復興需要一巡</span></div>
+          <div style="margin-top:2mm;"><b style="color:var(--dn-d);font-size:14px;">②</b> 一戸町 <b>-3.5%</b><br><span style="font-size:9.5px;color:var(--muted);">県北／人口減</span></div>
+          <div style="margin-top:2mm;"><b style="color:var(--dn-d);font-size:14px;">③</b> 岩手町 <b>-3.0%</b><br><span style="font-size:9.5px;color:var(--muted);">商業地は-4.6%でワースト</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span>令和8年地価公示結果（岩手県）</span>
+    <span class="br">REPORT - IWATE / 03</span>
+    <span>地図出典：国土数値情報（行政区域）／simplified by smartnews-smri</span>
+  </div>
+</section>
+
+<!-- =============== PAGE 4 — RANKINGS =============== -->
+<section class="page">
+  <div class="ph">
+    <div class="num r">04</div>
+    <h2>注目地点ランキング — 住宅地<small>個別125地点の上昇/下落TOP10／市町村別住宅地変動率</small></h2>
+    <div class="spacer"></div>
+    <div class="pgno"><b>04</b>/06 RANKING</div>
+  </div>
+  <div class="body">
+    <div class="row-2">
+      <div class="card-base card-up">
+        <div class="h-up"><span class="tag-up">▲ UP</span>&nbsp;住宅地・上昇TOP10（変動率%）</div>
+        <table class="tbl">
+          <thead><tr><th class="up-h rk">#</th><th class="up-h">所在</th><th class="up-h" style="width:22mm;">価格(円/㎡)</th><th class="up-h" style="width:14mm;">R8</th><th class="up-h" style="width:13mm;">R7</th></tr></thead>
+          <tbody>
+            <tr><td class="rk up">1</td><td class="nm">盛岡市永井20地割</td><td class="v">82,200</td><td class="v pos">+7.3</td><td class="v">+9.0</td></tr>
+            <tr><td class="rk up">2</td><td class="nm">滝沢市穴口</td><td class="v">51,800</td><td class="v pos">+5.1</td><td class="v">+6.0</td></tr>
+            <tr><td class="rk up">3</td><td class="nm">滝沢市葉の木沢山</td><td class="v">38,800</td><td class="v pos">+4.9</td><td class="v">+6.0</td></tr>
+            <tr><td class="rk up">4</td><td class="nm">盛岡市仙北1丁目</td><td class="v">68,600</td><td class="v pos">+4.6</td><td class="v">+4.6</td></tr>
+            <tr><td class="rk up">5</td><td class="nm">盛岡市月が丘1丁目</td><td class="v">68,100</td><td class="v pos">+4.1</td><td class="v">+4.0</td></tr>
+            <tr><td class="rk up">6</td><td class="nm">滝沢市篠木明法</td><td class="v">42,300</td><td class="v pos">+3.9</td><td class="v">+3.6</td></tr>
+            <tr><td class="rk up">7</td><td class="nm">盛岡市厨川5丁目</td><td class="v">41,900</td><td class="v pos">+3.7</td><td class="v">+3.9</td></tr>
+            <tr><td class="rk up">8</td><td class="nm">盛岡市津志田西1丁目</td><td class="v">74,900</td><td class="v pos">+3.5</td><td class="v">+4.3</td></tr>
+            <tr><td class="rk up">9</td><td class="nm">盛岡市下太田下川原</td><td class="v">75,200</td><td class="v pos">+3.4</td><td class="v">+3.7</td></tr>
+            <tr><td class="rk up">10</td><td class="nm">盛岡市上田2丁目</td><td class="v">78,800</td><td class="v pos">+3.4</td><td class="v">+3.7</td></tr>
+          </tbody>
+        </table>
+        <div class="anno">TOP10すべてが <b style="color:var(--up-d);">盛岡市・滝沢市</b>。県央のドーナツ拡大で住宅需要が継続。</div>
+      </div>
+
+      <div class="card-base card-dn">
+        <div class="h-dn"><span class="tag-dn">▼ DOWN</span>&nbsp;住宅地・下落TOP10（変動率%）</div>
+        <table class="tbl">
+          <thead><tr><th class="dn-h rk">#</th><th class="dn-h">所在</th><th class="dn-h" style="width:22mm;">価格(円/㎡)</th><th class="dn-h" style="width:14mm;">R8</th><th class="dn-h" style="width:13mm;">R7</th></tr></thead>
+          <tbody>
+            <tr><td class="rk dn">1</td><td class="nm">山田町船越第6地割</td><td class="v">18,000</td><td class="v neg">-4.3</td><td class="v">-4.1</td></tr>
+            <tr><td class="rk dn">2</td><td class="nm">一関市千厩町石堂</td><td class="v">14,300</td><td class="v neg">-4.0</td><td class="v">-3.9</td></tr>
+            <tr><td class="rk dn">3</td><td class="nm">山田町大沢第7地割</td><td class="v">17,200</td><td class="v neg">-3.9</td><td class="v">-3.8</td></tr>
+            <tr><td class="rk dn">4</td><td class="nm">一戸町高善寺</td><td class="v">15,800</td><td class="v neg">-3.7</td><td class="v">-4.1</td></tr>
+            <tr><td class="rk dn">5</td><td class="nm">一関市千厩町北方</td><td class="v">17,200</td><td class="v neg">-3.4</td><td class="v">-3.3</td></tr>
+            <tr><td class="rk dn">6</td><td class="nm">岩手町沼宮内第10地割</td><td class="v">14,800</td><td class="v neg">-3.3</td><td class="v">-3.8</td></tr>
+            <tr><td class="rk dn">7</td><td class="nm">一戸町一戸字北舘</td><td class="v">14,900</td><td class="v neg">-3.2</td><td class="v">-3.8</td></tr>
+            <tr><td class="rk dn">8</td><td class="nm">久慈市十八日町2丁目</td><td class="v">25,500</td><td class="v neg">-3.0</td><td class="v">-3.0</td></tr>
+            <tr><td class="rk dn">9</td><td class="nm">久慈市西の沢</td><td class="v">19,300</td><td class="v neg">-3.0</td><td class="v">-2.9</td></tr>
+            <tr><td class="rk dn">10</td><td class="nm">大槌町大石前</td><td class="v">23,200</td><td class="v neg">-2.9</td><td class="v">-2.8</td></tr>
+          </tbody>
+        </table>
+        <div class="anno">沿岸（山田・大槌）と県北（一戸・岩手・久慈）、内陸南端（一関千厩）の3エリアが鮮明。</div>
+      </div>
+    </div>
+
+    <div class="row-2 gap-m">
+      <div class="card-base">
+        <div class="h-up">市町村別 住宅地・上昇</div>
+        <div class="barlist">
+          <div class="row"><div class="nm">滝沢市</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:30%;"></div></div><div class="v pos">+3.0</div></div>
+          <div class="row"><div class="nm">紫波町</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:28%;"></div></div><div class="v pos">+2.8</div></div>
+          <div class="row"><div class="nm">北上市</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:23%;"></div></div><div class="v pos">+2.3</div></div>
+          <div class="row"><div class="nm">盛岡市</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:17%;"></div></div><div class="v pos">+1.7</div></div>
+          <div class="row"><div class="nm">矢巾町</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:15%;"></div></div><div class="v pos">+1.5</div></div>
+          <div class="row"><div class="nm">金ケ崎町</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:7%;"></div></div><div class="v pos">+0.7</div></div>
+          <div class="row"><div class="nm">花巻市</div><div class="bg"><div class="axis"></div><div class="br pos up" style="width:4%;"></div></div><div class="v pos">+0.4</div></div>
+        </div>
+      </div>
+      <div class="card-base">
+        <div class="h-dn">市町村別 住宅地・下落</div>
+        <div class="barlist">
+          <div class="row"><div class="nm">山田町</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:41%;"></div></div><div class="v neg">-4.1</div></div>
+          <div class="row"><div class="nm">一戸町</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:35%;"></div></div><div class="v neg">-3.5</div></div>
+          <div class="row"><div class="nm">岩手町</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:30%;"></div></div><div class="v neg">-3.0</div></div>
+          <div class="row"><div class="nm">大槌町</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:28%;"></div></div><div class="v neg">-2.8</div></div>
+          <div class="row"><div class="nm">久慈市</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:28%;"></div></div><div class="v neg">-2.8</div></div>
+          <div class="row"><div class="nm">宮古市</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:19%;"></div></div><div class="v neg">-1.9</div></div>
+          <div class="row"><div class="nm">岩泉町</div><div class="bg"><div class="axis"></div><div class="br neg dn" style="width:19%;"></div></div><div class="v neg">-1.9</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span>令和8年地価公示結果（岩手県）</span>
+    <span class="br">REPORT - IWATE / 04</span>
+    <span>出典：標準地の公示価格及び変動率／変動率上位地点一覧</span>
+  </div>
+</section>
+
+<!-- =============== PAGE 5 — Commercial / Industrial / National =============== -->
+<section class="page">
+  <div class="ph">
+    <div class="num c">05</div>
+    <h2>商業地・工業地ハイライトと東北・全国比較<small>盛岡駅前のジャンプ／工業地は東北道沿い／全国対比</small></h2>
+    <div class="spacer"></div>
+    <div class="pgno"><b>05</b>/06 BENCHMARK</div>
+  </div>
+  <div class="body">
+    <div class="row-2">
+      <div class="card-base card-c">
+        <div class="h-c"><span class="tag-c">COMMERCIAL</span>&nbsp;商業地ハイライト</div>
+        <div style="display:flex; gap:5mm; align-items:flex-end; padding:2mm 0;">
+          <div style="font-size:42px; font-weight:900; color:var(--up-d); line-height:1; letter-spacing:-.03em;">+11.7<span style="font-size:18px;">%</span></div>
+          <div style="font-size:11px; padding-bottom:1mm; line-height:1.5;"><b>最大上昇</b><br>盛岡市盛岡駅前通8-17<br><span style="color:var(--muted);">公示価格 333,000円/㎡（前年298,000）</span></div>
+        </div>
+        <div style="display:flex; gap:5mm; align-items:flex-end; padding:2mm 0; border-top:1px dashed var(--line);">
+          <div style="font-size:42px; font-weight:900; color:var(--dn-d); line-height:1; letter-spacing:-.03em;">-4.6<span style="font-size:18px;">%</span></div>
+          <div style="font-size:11px; padding-bottom:1mm; line-height:1.5;"><b>最大下落</b><br>岩手町大字沼宮内第7地割<br><span style="color:var(--muted);">公示価格 20,800円/㎡（前年21,800）</span></div>
+        </div>
+        <table class="tbl gap-s">
+          <thead><tr><th class="c-h">商業地・上昇TOP5</th><th class="c-h" style="width:14mm;">R8</th><th class="c-h" style="width:13mm;">R7</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">盛岡駅前通8-17</td><td class="v pos">+11.7</td><td class="v">+6.0</td></tr>
+            <tr><td class="nm">盛岡市向中野3丁目</td><td class="v pos">+4.5</td><td class="v">+2.8</td></tr>
+            <tr><td class="nm">盛岡市中央通1丁目</td><td class="v pos">+3.2</td><td class="v">+3.3</td></tr>
+            <tr><td class="nm">盛岡市大通2丁目</td><td class="v pos">+2.7</td><td class="v">+2.8</td></tr>
+            <tr><td class="nm">盛岡市三本柳5地割</td><td class="v pos">+2.5</td><td class="v">+2.9</td></tr>
+          </tbody>
+        </table>
+        <div class="anno">商業地の上昇地点18のうち <b>14地点が盛岡市</b>。盛岡市単独では+2.1%（R7+1.8）と県全体の-0.3%を支える構造。</div>
+      </div>
+
+      <div class="card-base card-i">
+        <div class="h-i"><span class="tag-i">INDUSTRIAL</span>&nbsp;工業地は4地点とも東北道沿い</div>
+        <table class="tbl">
+          <thead><tr><th class="i-h">所在</th><th class="i-h" style="width:22mm;">価格(円/㎡)</th><th class="i-h" style="width:14mm;">R8</th><th class="i-h" style="width:13mm;">R7</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">花巻市二枚橋第4地割</td><td class="v">10,100</td><td class="v pos">+5.3</td><td class="v">+4.1</td></tr>
+            <tr><td class="nm">矢巾町流通センター南</td><td class="v">28,400</td><td class="v pos">+5.2</td><td class="v">+5.9</td></tr>
+            <tr><td class="nm">北上市流通センター</td><td class="v">14,700</td><td class="v pos">+1.4</td><td class="v">+0.7</td></tr>
+            <tr><td class="nm">盛岡市向中野4丁目</td><td class="v">41,300</td><td class="v">±0.0</td><td class="v">±0.0</td></tr>
+          </tbody>
+        </table>
+        <div class="anno">県全体で <b>+3.0%（9年連続上昇）</b>。花巻9-1は2年で +9.6%（R7+4.1→R8+5.3）と県内工業地の最加速ポイント。</div>
+        <div style="margin-top:3mm; background:var(--i); color:#fff; padding:3mm 4mm; border-radius:8px; font-size:11px; line-height:1.7;">
+          <b style="font-size:13px;">物流軸 = 上昇軸</b><br>北上―花巻―矢巾の<b>東北道IC近接</b>で、半導体関連・物流センター需要が継続。盛岡向中野（市街地寄り）のみ横ばい。
+        </div>
+      </div>
+    </div>
+
+    <div class="card-base gap-m">
+      <div class="h-a">東北6県＋全国・三大都市圏 ── R8用途別変動率（%）</div>
+      <div class="row-3" style="gap:5mm;">
+        <div>
+          <div style="font-size:11px; font-weight:800; color:var(--r-d); margin-bottom:1mm;"><span class="tag-r">住宅地</span></div>
+          <div class="cmp"><div class="lab">三大都市圏</div><div class="bg"><div class="br" style="width:88%;background:var(--r-l);"></div></div><div class="v r">+3.5</div></div>
+          <div class="cmp"><div class="lab">宮城県</div><div class="bg"><div class="br" style="width:70%;background:var(--r-l);"></div></div><div class="v r">+2.8</div></div>
+          <div class="cmp"><div class="lab">全国</div><div class="bg"><div class="br" style="width:53%;background:var(--r-l);"></div></div><div class="v r">+2.1</div></div>
+          <div class="cmp"><div class="lab">秋田県</div><div class="bg"><div class="br" style="width:18%;background:var(--r-bg2);"></div></div><div class="v r">+0.7</div></div>
+          <div class="cmp"><div class="lab">福島県</div><div class="bg"><div class="br" style="width:10%;background:var(--r-bg2);"></div></div><div class="v r">+0.4</div></div>
+          <div class="cmp iwa iwa-r"><div class="lab">岩手県</div><div class="bg"><div class="br" style="width:8%;background:var(--r);"></div></div><div class="v r">+0.3</div></div>
+          <div class="cmp"><div class="lab">青森県</div><div class="bg"><div class="br" style="width:5%;background:var(--r-bg2);"></div></div><div class="v r">+0.2</div></div>
+          <div class="cmp"><div class="lab">山形県</div><div class="bg"><div class="br" style="width:5%;background:var(--r-bg2);"></div></div><div class="v r">+0.2</div></div>
+        </div>
+
+        <div>
+          <div style="font-size:11px; font-weight:800; color:var(--c-d); margin-bottom:1mm;"><span class="tag-c">商業地</span></div>
+          <div class="cmp"><div class="lab">三大都市圏</div><div class="bg"><div class="br" style="width:97%;background:var(--c-l);"></div></div><div class="v c">+7.8</div></div>
+          <div class="cmp"><div class="lab">宮城県</div><div class="bg"><div class="br" style="width:57%;background:var(--c-l);"></div></div><div class="v c">+4.6</div></div>
+          <div class="cmp"><div class="lab">全国</div><div class="bg"><div class="br" style="width:54%;background:var(--c-l);"></div></div><div class="v c">+4.3</div></div>
+          <div class="cmp"><div class="lab">福島県</div><div class="bg"><div class="br" style="width:21%;background:var(--c-bg2);"></div></div><div class="v c">+1.7</div></div>
+          <div class="cmp"><div class="lab">秋田県</div><div class="bg"><div class="br" style="width:15%;background:var(--c-bg2);"></div></div><div class="v c">+1.2</div></div>
+          <div class="cmp"><div class="lab">青森県</div><div class="bg"><div class="br" style="width:6%;background:var(--c-bg2);"></div></div><div class="v c">+0.1</div></div>
+          <div class="cmp"><div class="lab">山形県</div><div class="bg"><div class="br" style="width:6%;background:var(--c-bg2);"></div></div><div class="v c">+0.1</div></div>
+          <div class="cmp iwa iwa-c"><div class="lab">岩手県</div><div class="bg"><div class="br" style="width:4%;background:var(--c);"></div></div><div class="v c">-0.3</div></div>
+        </div>
+
+        <div>
+          <div style="font-size:11px; font-weight:800; color:var(--i-d); margin-bottom:1mm;"><span class="tag-i">工業地</span></div>
+          <div class="cmp"><div class="lab">宮城県</div><div class="bg"><div class="br" style="width:94%;background:var(--i-l);"></div></div><div class="v i">+8.5</div></div>
+          <div class="cmp"><div class="lab">三大都市圏</div><div class="bg"><div class="br" style="width:74%;background:var(--i-l);"></div></div><div class="v i">+6.7</div></div>
+          <div class="cmp"><div class="lab">全国</div><div class="bg"><div class="br" style="width:54%;background:var(--i-l);"></div></div><div class="v i">+4.9</div></div>
+          <div class="cmp iwa iwa-i"><div class="lab">岩手県</div><div class="bg"><div class="br" style="width:33%;background:var(--i);"></div></div><div class="v i">+3.0</div></div>
+          <div class="cmp"><div class="lab">秋田県</div><div class="bg"><div class="br" style="width:29%;background:var(--i-bg2);"></div></div><div class="v i">+2.6</div></div>
+          <div class="cmp"><div class="lab">青森県</div><div class="bg"><div class="br" style="width:21%;background:var(--i-bg2);"></div></div><div class="v i">+1.9</div></div>
+          <div class="cmp"><div class="lab">山形県</div><div class="bg"><div class="br" style="width:14%;background:var(--i-bg2);"></div></div><div class="v i">+1.3</div></div>
+          <div class="cmp"><div class="lab">福島県</div><div class="bg"><div class="br" style="width:12%;background:var(--i-bg2);"></div></div><div class="v i">+1.1</div></div>
+        </div>
+      </div>
+      <div class="anno gap-s"><b>岩手の立ち位置</b>　住宅は東北4位、工業は東北2位（宮城に次ぐ）、商業は<b>東北で唯一マイナス</b>。全用途では宮城県が東北最上位（全国第9位）で、岩手はそれに次ぐ位置。</div>
+    </div>
+  </div>
+  <div class="pf">
+    <span>令和8年地価公示結果（岩手県）</span>
+    <span class="br">REPORT - IWATE / 05</span>
+    <span>出典：変動率上位地点一覧／全国及び東北各県の用途別平均変動率</span>
+  </div>
+</section>
+
+<!-- =============== PAGE 6 — Stories & Wrap-up =============== -->
+<section class="page">
+  <div class="ph">
+    <div class="num">06</div>
+    <h2>3つのストーリー＆ベンチマーク総覧<small>令和8年公示が映す岩手の今</small></h2>
+    <div class="spacer"></div>
+    <div class="pgno"><b>06</b>/06 WRAP-UP</div>
+  </div>
+  <div class="body">
+    <div class="row-3">
+      <div class="story s-r">
+        <div class="tag-r">STORY 01</div>
+        <h3 style="margin-top:2mm;">県央”ドーナツ”の<br>外側まで上昇圏</h3>
+        <p>盛岡市の上昇率は<b>+1.7%</b>と前年(+2.3)から鈍化。代わりに <b>滝沢(+3.0)・紫波(+2.8)・北上(+2.3)・矢巾(+1.5)</b> が県全体の上昇を牽引。盛岡都心の高値圏から「広域ドーナツ」へ需要が拡散している構造。盛岡駅前通の商業地が <b>+11.7%</b> と前年(+6.0)から一段ジャンプしたのも、この「拡散と都心回帰」の二層需要が同時進行している証拠です。</p>
+        <span class="pop">上昇59地点中47地点が県央4市町（=80%）</span>
+      </div>
+      <div class="story s-c">
+        <div class="tag-c">STORY 02</div>
+        <h3 style="margin-top:2mm;">沿岸＋県北は<br>下落「定常化」へ</h3>
+        <p><b>山田(-4.1)・一戸(-3.5)・岩手町(-3.0)・大槌(-2.8)・久慈(-2.8)</b> は前年とほぼ同じか、わずかに下落幅が拡大。震災後の復興需要が完全に一巡し、<b>人口減と中心市街地の縮小</b>がじわじわと地価に映り込む段階へ。下落は急減速ではなく「マイナス定常運転」。意味するのは、価格そのものより<b>取引の薄商化と空洞化</b>です。</p>
+        <span class="pop">商業地下落上位は岩手町-4.6／山田-4.0／一戸-3.4</span>
+      </div>
+      <div class="story s-i">
+        <div class="tag-i">STORY 03</div>
+        <h3 style="margin-top:2mm;">工業地は東北道<br>沿いの一強構造</h3>
+        <p>工業地<b>+3.0%（9年連続上昇）</b>を主導するのは <b>花巻(+5.3)／矢巾(+5.2)／北上(+1.4)</b>。共通項は <b>東北自動車道IC近接</b>と<b>流通センター系の用地</b>。盛岡向中野（±0）を除く全地点が上昇という結果は、宮城（+8.5）ほどではないにせよ、岩手にも<b>北東北の物流・製造ハブ需要</b>が定着していることを示しています。</p>
+        <span class="pop">花巻9-1（二枚橋）は2年で +9.6% の最加速</span>
+      </div>
+    </div>
+
+    <div class="row-2 gap-m">
+      <div class="card-base" style="background:var(--a); color:#fff; border:none;">
+        <div style="border-left:5px solid var(--a-acc); padding-left:3mm; margin-bottom:3mm; font-size:13px; font-weight:900; letter-spacing:.04em;">NEXT CHECKPOINT</div>
+        <ul style="list-style:none; padding:0; font-size:11px; line-height:1.95;">
+          <li>● <b style="color:var(--a-acc);">盛岡駅前通+11.7%</b> がR9も継続するか。インバウンド・ホテル投資の波及が鍵。</li>
+          <li>● 矢巾町×盛岡医療圏の住宅・工業の連動上昇（住宅+1.5／工業+5.2）。</li>
+          <li>● 北上市の住宅地が <b style="color:var(--a-acc);">+1.7→+2.3</b> と加速。半導体関連投資の地価への波及が本格化する局面。</li>
+          <li>● 沿岸4市町の下落が「マイナス2〜4%の長期定常」に固まるか。</li>
+          <li>● 商業地33年連続下落が、盛岡市プラス（+2.1）の力で全県プラスに転じるのは何年後か。</li>
+        </ul>
+      </div>
+      <div class="card-base">
+        <div class="h-a">主要数値・ベンチマーク総覧（R8）</div>
+        <table class="tbl">
+          <thead><tr><th>指標</th><th style="width:24mm;">R8</th><th style="width:24mm;">R7</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">全用途・平均変動率</td><td class="v pos">+0.2%</td><td class="v">+0.4%</td></tr>
+            <tr><td class="nm">住宅地・平均変動率</td><td class="v pos">+0.3%</td><td class="v">+0.6%</td></tr>
+            <tr><td class="nm">商業地・平均変動率</td><td class="v neg">-0.3%</td><td class="v">-0.3%</td></tr>
+            <tr><td class="nm">工業地・平均変動率</td><td class="v pos">+3.0%</td><td class="v">+2.7%</td></tr>
+            <tr><td class="nm">宅地見込地・変動率</td><td class="v pos">+5.3%</td><td class="v">+7.7%</td></tr>
+            <tr><td class="nm">住宅地・全県平均価格</td><td class="v">35,400 円/㎡</td><td class="v">35,000 円/㎡</td></tr>
+            <tr><td class="nm">商業地・全県平均価格</td><td class="v">69,300 円/㎡</td><td class="v">67,100 円/㎡</td></tr>
+            <tr><td class="nm">工業地・全県平均価格</td><td class="v">23,600 円/㎡</td><td class="v">23,100 円/㎡</td></tr>
+            <tr><td class="nm">調査地点総数</td><td class="v">183 地点</td><td class="v">―</td></tr>
+            <tr><td class="nm">県内市町村（うち調査対象）</td><td class="v">33（25）</td><td class="v">―</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="note gap-m" style="border-top:1px solid var(--line); padding-top:3mm;">
+      <b style="color:var(--text);">出典・データ</b>　岩手県環境生活部 環境保全課 鉱業・水資源担当（電話 019-629-5267）「令和8年地価公示結果の概要」「標準地の公示価格及び変動率」「用途別平均変動率の推移」「変動率分布状況」「変動率上位地点一覧」「市町村別用途別平均価格及び平均変動率」（計6資料）<br>
+      <b style="color:var(--text);">制度</b>　地価公示法（昭和44年法律第49号）第2条第1項。実施主体：国土交通省土地鑑定委員会。価格時点：令和8年1月1日。県内25市町村186地点（継続183地点を本書で集計）。<br>
+      <b style="color:var(--text);">地図出典</b>　国土数値情報「行政区域データ」（国土交通省 国土政策局）に基づく simplified GeoJSON（smartnews-smri/japan-topography）を等距円筒図法で投影。<br>
+      <b style="color:var(--text);">レポート発行</b>　REPORT - IWATE Land Price R8 ／ Curated by GREO ／ 作成日：2026年5月6日
+    </div>
+  </div>
+  <div class="pf">
+    <span>令和8年地価公示結果（岩手県）</span>
+    <span class="br">REPORT - IWATE / 06 — END</span>
+    <span>制作：自動生成サマリー版</span>
+  </div>
+</section>
+
+</body>
+</html>
